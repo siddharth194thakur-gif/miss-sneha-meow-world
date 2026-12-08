@@ -359,13 +359,18 @@
     will-change: transform, opacity;
   }
 
-  .cursor-paw {
+  .cursor-paw,
+  .tap-paw-spark {
     position: fixed;
     font-size: 1.15rem;
     transform: translate(-50%, -50%) rotate(var(--paw-rot, 0deg));
     pointer-events: none;
     user-select: none;
     will-change: transform, opacity;
+  }
+
+  .tap-paw-spark {
+    font-size: 1.05rem;
   }
 
   /* Toast */
@@ -470,6 +475,31 @@
   .pill-btn:hover {
     transform: translateY(-2px);
     border-color: var(--accent-primary);
+  }
+
+  .pill-btn,
+  .cta-btn,
+  .portal-card,
+  .world-tab,
+  .cat-card-trigger,
+  .meme-react-btn,
+  .studio-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .world-panel,
+  .welcome-banner,
+  .pet-kitty-stage,
+  .portal-card {
+    scroll-margin-top: 88px;
+  }
+
+  .pill-btn:active,
+  .cta-btn:active,
+  .world-tab:active,
+  .portal-card:active {
+    transform: scale(0.96);
   }
 
   .pill-btn[aria-pressed="true"] {
@@ -666,34 +696,81 @@
     position: relative;
   }
 
-  .hub-mascot-btn {
+  .hero-cat-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    inline-size: min(100%, 290px);
     position: relative;
-    background: none;
-    border: none;
-    padding: 0.25rem;
-    border-radius: 50%;
-  }
-
-  .hub-mascot-svg {
-    inline-size: clamp(150px, 20vw, 200px);
-    block-size: auto;
-    filter: drop-shadow(0 12px 20px rgba(70, 35, 60, 0.14));
   }
 
   .hub-speech {
-    position: absolute;
-    inset-block-start: -0.25rem;
-    inset-inline-end: -0.4rem;
     background: var(--surface-solid);
     color: var(--text-primary);
     border: 2px solid var(--accent-secondary);
     border-radius: var(--radius-pill);
-    padding: 0.36rem 0.78rem;
-    font-size: 0.8rem;
+    padding: 0.38rem 0.9rem;
+    font-size: 0.84rem;
     font-weight: 800;
     box-shadow: var(--shadow-soft);
-    white-space: nowrap;
-    z-index: 3;
+    text-align: center;
+    max-inline-size: 100%;
+  }
+
+  .cat-3d-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .cat-3d-aura {
+    position: absolute;
+    inset: 6% 4% 2%;
+    border-radius: 50%;
+    pointer-events: none;
+    transition: background 0.35s ease;
+    z-index: 0;
+  }
+
+  .cat-3d-canvas {
+    position: relative;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    outline: none;
+  }
+
+  .hero-cat-3d-stage {
+    inline-size: clamp(210px, 24vw, 270px);
+    block-size: clamp(210px, 24vw, 265px);
+  }
+
+  .hero-cat-greet-btn {
+    font-size: 0.86rem;
+    padding: 0.38rem 0.9rem;
+  }
+
+  .cat-fallback-svg-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .cat-fallback-svg {
+    inline-size: min(92%, 230px);
+    block-size: auto;
+    filter: drop-shadow(0 12px 20px rgba(70, 35, 60, 0.16));
   }
 
   .roaming-kittens {
@@ -1208,6 +1285,11 @@
     flex-wrap: wrap;
   }
 
+  .music-cat-3d-stage {
+    inline-size: clamp(210px, 28vw, 265px);
+    block-size: clamp(210px, 28vw, 260px);
+  }
+
   .singing-cat-img {
     inline-size: clamp(90px, 16vw, 125px);
     block-size: auto;
@@ -1467,38 +1549,59 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .pet-kitty-stage {
     position: relative;
-    background: none;
-    border: none;
-    padding: 0.5rem;
-    border-radius: 50%;
-    transition: transform 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    inline-size: min(100%, 380px);
+    padding: 0.5rem 0.75rem 0.25rem;
+    border-radius: 32px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border: 2px solid var(--border-soft);
   }
 
-  .pet-kitty-stage:hover {
-    transform: scale(1.03);
+  .pet-speech-bubble {
+    position: relative;
+    background: var(--surface-solid);
+    color: var(--text-primary);
+    border: 2px solid var(--accent-secondary);
+    border-radius: 22px;
+    padding: 0.48rem 1.05rem;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: var(--shadow-soft);
+    max-inline-size: 34ch;
+    z-index: 2;
   }
 
-  .pet-kitty-svg {
-    inline-size: clamp(200px, 30vw, 250px);
-    block-size: auto;
+  .pet-cat-3d-stage {
+    inline-size: clamp(240px, 44vw, 330px);
+    block-size: clamp(255px, 44vw, 335px);
   }
 
-  .pet-kitty-stage .expr { display: none; }
-  .pet-kitty-stage[data-mood="normal"] .expr-normal { display: block; }
-  .pet-kitty-stage[data-mood="happy"] .expr-happy { display: block; }
-  .pet-kitty-stage[data-mood="starry"] .expr-starry { display: block; }
-  .pet-kitty-stage[data-mood="blep"] .expr-blep { display: block; }
-  .pet-kitty-stage[data-mood="heart"] .expr-heart { display: block; }
+  .pet-zone-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-inline-size: 560px;
+  }
+
+  .pet-zone-pill {
+    font-size: 0.85rem;
+    padding: 0.42rem 0.85rem;
+  }
 
   .pet-mini-hearts {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 3;
   }
 
   .mini-heart {
@@ -3002,13 +3105,22 @@
       animation: pawFade 0.85s ease-out forwards;
     }
 
-    .hub-mascot-btn {
-      animation: gentleBob 4s ease-in-out infinite;
+    @keyframes tapPawPop {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.6) rotate(var(--paw-rot, 0deg)); }
+      50% { opacity: 1; transform: translate(-50%, -92%) scale(1.18) rotate(var(--paw-rot, 0deg)); }
+      100% { opacity: 0; transform: translate(-50%, -145%) scale(0.85) rotate(var(--paw-rot, 0deg)); }
     }
 
-    .mascot-wave-paw {
-      transform-origin: 68px 134px;
-      animation: pawWave 2.2s ease-in-out infinite;
+    .tap-paw-spark {
+      animation: tapPawPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cat-fallback-svg.is-dancing-fallback {
+      animation: danceGroove 0.72s ease-in-out infinite;
+    }
+
+    .cat-fallback-svg-wrap.is-reacting {
+      animation: purrShake 0.18s linear 3;
     }
 
     .roam-kitty {
@@ -3161,6 +3273,150 @@
 }
 
 @media (max-width: 580px) {
+  .header-inner {
+    inline-size: min(100% - 1.1rem, var(--container-max));
+    padding-block: 0.45rem;
+    gap: 0.45rem;
+  }
+
+  .brand-btn {
+    font-size: 0.96rem;
+    gap: 0.38rem;
+  }
+
+  .brand-icon {
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+  }
+
+  .header-controls {
+    inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .header-controls .pill-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-block-size: 36px;
+    padding: 0.26rem 0.62rem;
+    font-size: 0.77rem;
+    gap: 0.28rem;
+  }
+
+  .welcome-banner {
+    padding: 1.1rem 0.95rem 1.25rem;
+    border-radius: 26px;
+    gap: 0.95rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .birthday-pill {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.72rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-cat-3d-stage {
+    inline-size: 220px;
+    block-size: 215px;
+  }
+
+  .countdown-boxes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+
+  .cd-box {
+    padding: 0.55rem 0.25rem;
+    border-radius: 16px;
+  }
+
+  .cd-num {
+    font-size: 1.38rem;
+  }
+
+  .cd-lbl {
+    font-size: 0.68rem;
+  }
+
+  .portals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .portal-card {
+    padding: 1.05rem 0.7rem 0.95rem;
+    border-radius: 22px;
+    gap: 0.35rem;
+  }
+
+  .portal-ears {
+    inset-block-start: -10px;
+    inset-inline: 18px;
+  }
+
+  .portal-ears::before,
+  .portal-ears::after {
+    inline-size: 20px;
+    block-size: 18px;
+  }
+
+  .portal-emoji {
+    font-size: 1.75rem;
+    margin-block: 0;
+  }
+
+  .portal-title {
+    font-size: 0.96rem;
+    line-height: 1.2;
+  }
+
+  .portal-desc {
+    font-size: 0.75rem;
+    line-height: 1.32;
+  }
+
+  .portal-cta {
+    font-size: 0.76rem;
+    padding: 0.28rem 0.65rem;
+  }
+
+  .pet-kitty-stage {
+    padding: 0.45rem 0.4rem 0.2rem;
+    border-radius: 26px;
+  }
+
+  .pet-cat-3d-stage {
+    inline-size: 250px;
+    block-size: 258px;
+  }
+
+  .pet-speech-bubble {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.82rem;
+  }
+
+  .pet-zone-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+    gap: 0.45rem;
+  }
+
+  .pet-zone-pill {
+    justify-content: center;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .music-cat-3d-stage {
+    inline-size: 215px;
+    block-size: 215px;
+  }
+
   .world-stage {
     padding-block: 0.75rem 2rem;
   }

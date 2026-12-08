@@ -6,6 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <title>MISS SNEHA'S MEOW WORLD 🐱💗</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/build/three.module.js"
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -53,6 +60,11 @@
         <button type="button" id="quick-theme-btn" class="pill-btn">
           <span aria-hidden="true">🎨</span>
           <span>Themes</span>
+        </button>
+
+        <button type="button" id="global-sound-mute-btn" class="pill-btn" data-cat-mute-btn aria-pressed="false">
+          <span data-mute-icon aria-hidden="true">🔊</span>
+          <span data-mute-label>Mute Cat</span>
         </button>
       </div>
     </div>
@@ -102,40 +114,19 @@
           </div>
 
           <div class="welcome-kittens">
-            <button type="button" id="hub-mascot-btn" class="hub-mascot-btn" aria-label="Tap welcome kitty for a meow greeting">
-              <span id="hub-speech" class="hub-speech" aria-live="polite">Pick a cat world below! 🐾</span>
-              <svg class="hub-mascot-svg" viewBox="0 0 220 200" role="img" aria-label="Happy pastel birthday kitten waving hello">
-                <circle cx="110" cy="108" r="82" fill="rgba(255,255,255,0.65)"/>
-                <g class="mascot-tail">
-                  <path d="M150 152 C180 144 190 108 168 96" fill="none" stroke="#fff9fc" stroke-width="15" stroke-linecap="round"/>
-                  <path d="M150 152 C180 144 190 108 168 96" fill="none" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
-                </g>
-                <ellipse cx="110" cy="142" rx="44" ry="36" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
-                <ellipse cx="110" cy="148" rx="26" ry="22" fill="#ffe6f0"/>
-                <g class="mascot-wave-paw">
-                  <path d="M68 134 C46 120 40 94 52 84 C62 76 72 90 76 116" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
-                </g>
-                <ellipse cx="136" cy="166" rx="14" ry="9" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
-                <ellipse cx="86" cy="166" rx="14" ry="9" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
-                <!-- Ears & party hat -->
-                <path d="M68 78 L58 38 L94 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M71 71 L65 49 L87 61 Z" fill="#ffa3c7"/>
-                <path d="M152 78 L162 38 L126 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M149 71 L155 49 L133 61 Z" fill="#ffa3c7"/>
-                <path d="M94 56 L110 18 L126 56 Z" fill="#ff74aa" stroke="#573549" stroke-width="2.8" stroke-linejoin="round"/>
-                <circle cx="110" cy="15" r="6" fill="#ffd166" stroke="#573549" stroke-width="2.2"/>
-                <!-- Face -->
-                <ellipse cx="110" cy="88" rx="46" ry="37" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
-                <circle cx="90" cy="86" r="7" fill="#46283a"/>
-                <circle cx="130" cy="86" r="7" fill="#46283a"/>
-                <circle cx="88" cy="83.5" r="2.5" fill="#ffffff"/>
-                <circle cx="128" cy="83.5" r="2.5" fill="#ffffff"/>
-                <ellipse cx="76" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.8"/>
-                <ellipse cx="144" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.8"/>
-                <polygon points="107,93 113,93 110,97" fill="#ff5e95"/>
-                <path d="M98 100 Q104 108 110 99 Q116 108 122 100" fill="none" stroke="#573549" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </button>
+            <div class="hero-cat-wrap">
+              <div id="hub-speech" class="hub-speech" aria-live="polite">Hey, Miss Sneha! 🐾</div>
+              <div
+                id="hero-cat-stage"
+                class="hero-cat-3d-stage"
+                role="img"
+                aria-label="Interactive 3D chocolate-brown birthday cat welcoming Miss Sneha"
+              ></div>
+              <button type="button" id="hub-mascot-btn" class="pill-btn hero-cat-greet-btn">
+                <span aria-hidden="true">🐾</span>
+                <span>Say Hi to Milo</span>
+              </button>
+            </div>
 
             <!-- Cute roaming mini-kitten strip -->
             <div class="roaming-kittens" aria-hidden="true">
@@ -394,23 +385,12 @@
 
             <div class="dancer-wrap">
               <div class="music-dancers-row">
-                <img
-                  src="assets/cats/happy-cat.svg"
-                  alt="Singing birthday kitten"
-                  class="singing-cat-img"
-                  width="120"
-                  height="110"
-                  data-fallback-emoji="🎤🐱"
-                >
-                <img
-                  src="assets/cats/dancing-cat.svg"
-                  alt="Dancing party cat grooving to the music"
-                  class="dancing-cat-img"
-                  id="dancing-cat-img"
-                  width="210"
-                  height="190"
-                  data-fallback-emoji="🐱💃🎶"
-                >
+                <div
+                  id="music-cat-3d-stage"
+                  class="music-cat-3d-stage"
+                  role="img"
+                  aria-label="3D chocolate-brown birthday cat dancing to Miss Sneha's birthday song"
+                ></div>
                 <div class="music-mini-cake" id="music-mini-cake" aria-hidden="true">
                   <span class="mmc-candles">🕯️🕯️🕯️</span>
                   <span class="mmc-body">🎂</span>
@@ -496,79 +476,43 @@
         <!-- ===== PANEL 4: PET THE KITTY ===== -->
         <article id="panel-pet" class="world-panel pet-panel" data-world-panel="pet" hidden>
           <div class="pet-studio">
-            <p class="panel-kicker">🐾 Cozy Cuddle Station</p>
+            <p class="panel-kicker">🐾 Interactive 3D Virtual Pet</p>
             <h2 class="panel-heading">Pet the Kitty!</h2>
-            <p class="panel-sub">Click or tap the kitten for head pats, purrs, soft meows, and new expressions!</p>
+            <p class="panel-sub">Tap my head, nose, ears, belly, paws, or tail for purrs, cute meows, and playful expressions!</p>
 
-            <button type="button" id="pet-kitty-btn" class="pet-kitty-stage" data-mood="normal" aria-label="Pet the kitty">
+            <div id="pet-kitty-btn" class="pet-kitty-stage" data-mood="normal">
+              <div class="pet-speech-bubble" id="pet-speech-bubble" aria-live="polite">
+                "Hey, Miss Sneha! Tap my head, nose, belly, or paws!" 🐾
+              </div>
               <div id="pet-mini-hearts" class="pet-mini-hearts" aria-hidden="true"></div>
-              <svg class="pet-kitty-svg" viewBox="0 0 240 210" role="img" aria-label="Interactive kitty waiting for pets">
-                <circle cx="120" cy="110" r="88" fill="rgba(255,255,255,0.65)"/>
-                <ellipse cx="120" cy="154" rx="58" ry="38" fill="#fff8fc" stroke="#573549" stroke-width="3.5"/>
-                <ellipse cx="120" cy="158" rx="34" ry="24" fill="#ffe6f0"/>
-                <!-- Ears -->
-                <path d="M68 84 L56 38 L98 62 Z" fill="#fff8fc" stroke="#573549" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M71 76 L64 50 L90 64 Z" fill="#ffa3c7"/>
-                <path d="M172 84 L184 38 L142 62 Z" fill="#fff8fc" stroke="#573549" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M169 76 L176 50 L150 64 Z" fill="#ffa3c7"/>
-                <!-- Head -->
-                <ellipse cx="120" cy="94" rx="56" ry="44" fill="#fff8fc" stroke="#573549" stroke-width="3.5"/>
+              <div
+                id="pet-cat-3d-stage"
+                class="pet-cat-3d-stage"
+                role="img"
+                aria-label="Interactive 3D brown cat with emerald green eyes waiting for pets"
+              ></div>
+            </div>
 
-                <!-- Expression 1: Normal cute eyes -->
-                <g class="expr expr-normal">
-                  <circle cx="96" cy="90" r="8" fill="#46283a"/>
-                  <circle cx="144" cy="90" r="8" fill="#46283a"/>
-                  <circle cx="93" cy="87" r="3" fill="#fff"/>
-                  <circle cx="141" cy="87" r="3" fill="#fff"/>
-                  <path d="M108 108 Q114 115 120 107 Q126 115 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
-                </g>
-
-                <!-- Expression 2: Happy purring arcs ^ ^ -->
-                <g class="expr expr-happy">
-                  <path d="M84 92 Q96 78 108 92" fill="none" stroke="#46283a" stroke-width="3.8" stroke-linecap="round"/>
-                  <path d="M132 92 Q144 78 156 92" fill="none" stroke="#46283a" stroke-width="3.8" stroke-linecap="round"/>
-                  <path d="M106 108 Q120 120 134 108" fill="#ff82ad" stroke="#573549" stroke-width="2.4" stroke-linecap="round"/>
-                </g>
-
-                <!-- Expression 3: Starry-eyed -->
-                <g class="expr expr-starry">
-                  <text x="84" y="98" font-size="22" fill="#ffb703">★</text>
-                  <text x="134" y="98" font-size="22" fill="#ffb703">★</text>
-                  <path d="M108 108 Q114 116 120 107 Q126 116 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
-                </g>
-
-                <!-- Expression 4: Silly blep -->
-                <g class="expr expr-blep">
-                  <circle cx="96" cy="90" r="8" fill="#46283a"/>
-                  <circle cx="93" cy="87" r="2.8" fill="#fff"/>
-                  <path d="M132 90 Q144 80 156 90" fill="none" stroke="#46283a" stroke-width="3.4" stroke-linecap="round"/>
-                  <path d="M113 108 L113 121 C113 127 127 127 127 121 L127 108 Z" fill="#ff749e" stroke="#573549" stroke-width="2.2"/>
-                </g>
-
-                <!-- Expression 5: Heart eyes -->
-                <g class="expr expr-heart">
-                  <text x="83" y="97" font-size="22" fill="#ff4d8d">♥</text>
-                  <text x="133" y="97" font-size="22" fill="#ff4d8d">♥</text>
-                  <path d="M108 108 Q120 118 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
-                </g>
-
-                <!-- Nose & rosy cheeks -->
-                <ellipse cx="80" cy="103" rx="9" ry="5" fill="#ff9cc2" opacity="0.8"/>
-                <ellipse cx="160" cy="103" rx="9" ry="5" fill="#ff9cc2" opacity="0.8"/>
-                <polygon points="116,100 124,100 120,105" fill="#ff5e95"/>
-                <!-- Paws -->
-                <ellipse cx="90" cy="178" rx="16" ry="10" fill="#fff8fc" stroke="#573549" stroke-width="3"/>
-                <ellipse cx="150" cy="178" rx="16" ry="10" fill="#fff8fc" stroke="#573549" stroke-width="3"/>
-              </svg>
-            </button>
+            <div class="pet-zone-buttons" role="group" aria-label="Tap cat body areas">
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="head">🖐️ Head Pat</button>
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="nose">🐽 Boop Nose</button>
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="belly">🤗 Tickle Belly</button>
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="paw">🐾 Wave Paw</button>
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="ears">👂 Scratch Ears</button>
+              <button type="button" class="pill-btn pet-zone-pill" data-pet-zone="tail">🦊 Tap Tail</button>
+            </div>
 
             <div class="pet-bubble" id="pet-reaction-msg" aria-live="polite">
-              "Go ahead, tap my head for instant serotonin!" 🐾
+              "Go ahead, tap my head for instant purrs &amp; serotonin!" 🐾
             </div>
 
             <div class="pet-stats">
               <span>Head pats given: <strong id="pet-count">0</strong> 😻</span>
               <button type="button" id="pet-action-btn" class="cta-btn primary-cta">Give Head Pat 🫳</button>
+              <button type="button" id="pet-sound-mute-btn" class="pill-btn" data-cat-mute-btn aria-pressed="false">
+                <span data-mute-icon aria-hidden="true">🔊</span>
+                <span data-mute-label>Mute Cat</span>
+              </button>
             </div>
           </div>
         </article>
@@ -938,6 +882,7 @@
   <script src="js/purrpedia-wild.js"></script>
   <script src="js/purrpedia-india.js"></script>
   <script src="js/purrpedia-reader.js"></script>
+  <script type="module" src="js/brown-cat-3d.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

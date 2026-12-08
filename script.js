@@ -136,6 +136,12 @@ Siddharth ❤️🐱`,
   }
 
   function playMeowSfx(pitch = 560) {
+    const audio = window.MeowWorldCat3D?.catAudio;
+    if (audio) {
+      if (audio.isMuted()) return;
+      audio.playMeowByPitch(pitch);
+      return;
+    }
     const ctx = getAudioContext();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -158,6 +164,7 @@ Siddharth ❤️🐱`,
   }
 
   function playChimeSfx(freqs = [523.25, 659.25, 783.99, 1046.5]) {
+    if (window.MeowWorldCat3D?.catAudio?.isMuted()) return;
     const ctx = getAudioContext();
     if (!ctx) return;
     freqs.forEach((f, idx) => {
@@ -411,6 +418,8 @@ Siddharth ❤️🐱`,
         if (label) label.textContent = isPlaying ? "Pause Song" : "Meow Song";
       }
 
+      window.MeowWorldCat3D?.getCatStage("music")?.setDancing(isPlaying);
+
       document.querySelectorAll("[data-track-id]").forEach((pill) => {
         pill.setAttribute("aria-pressed", String(pill.dataset.trackId === currentTrackId));
       });
@@ -647,6 +656,7 @@ Siddharth ❤️🐱`,
     }
 
     buildAmbientParticles();
+    window.MeowWorldCat3D?.updateAllCatThemes(themeObj.id);
     if (announce) {
       playChimeSfx([523.25, 659.25, 783.99]);
       showCatToast(`Switched to ${themeObj.name}! 🎨🐾`);
@@ -743,6 +753,7 @@ Siddharth ❤️🐱`,
       playMeowSfx(620);
     }
 
+    syncActiveCatStage();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
@@ -760,6 +771,7 @@ Siddharth ❤️🐱`,
     worldStage.hidden = true;
     homeView.hidden = false;
     if (headerHomeBtn) headerHomeBtn.hidden = true;
+    syncActiveCatStage();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
@@ -782,20 +794,25 @@ Siddharth ❤️🐱`,
       }
     });
 
-    // Hub welcome mascot tap
+    // Hub welcome mascot tap (triggers 3D brown cat welcome wave or fallback meow)
     const hubMascot = document.getElementById("hub-mascot-btn");
     const hubSpeech = document.getElementById("hub-speech");
     const greetings = [
-      `Meow! Happy Birthday, ${friendName}! 🎂`,
+      `Hey, ${friendName}! Happy Birthday! 🎂`,
       "Pick any cat room to explore! 🐾",
       "Siddharth sent 1000 virtual paw hugs! 💖",
-      "Check out the Meow Meow Music Room! 🎶"
+      "Try Pet the Kitty for purrs & tickles! 🐱"
     ];
     let gIdx = 0;
     hubMascot?.addEventListener("click", () => {
-      playMeowSfx(640);
+      const heroStage = window.MeowWorldCat3D?.getCatStage("hero");
       const msg = greetings[gIdx % greetings.length];
       gIdx += 1;
+      if (heroStage) {
+        heroStage.triggerReaction("welcome");
+      } else {
+        playMeowSfx(640);
+      }
       if (hubSpeech) hubSpeech.textContent = msg;
       showCatToast(msg);
     });
@@ -1168,64 +1185,156 @@ Siddharth ❤️🐱`,
     });
   }
 
-  /* -------------------- Section 4: Pet the Kitty -------------------- */
+  /* -------------------- Section 4: Pet the Kitty + 3D Virtual Pet Bridge -------------------- */
+  function syncActiveCatStage() {
+    const api = window.MeowWorldCat3D;
+    if (!api) return;
+    if (activeWorld === "pet") {
+      api.setActiveCatStageKey("pet");
+    } else if (activeWorld === "music") {
+      api.setActiveCatStageKey("music");
+    } else if (!activeWorld) {
+      api.setActiveCatStageKey("hero");
+    } else {
+      api.setActiveCatStageKey(null);
+    }
+  }
+
+  window.MeowWorldCatBridge = { syncActiveStage: syncActiveCatStage };
+
+  let petReactionHandler = () => {};
+
+  function init3DBrownCatBridge() {
+    const api = window.MeowWorldCat3D;
+    if (!api) return;
+
+    const heroHost = document.getElementById("hero-cat-stage");
+    const petHost = document.getElementById("pet-cat-3d-stage");
+    const musicHost = document.getElementById("music-cat-3d-stage");
+
+    if (heroHost) {
+      api.registerCatStage("hero", heroHost, {
+        mode: "hero",
+        onZoneTap: ({ bubbleText }) => {
+          const hubSpeech = document.getElementById("hub-speech");
+          if (hubSpeech) hubSpeech.textContent = bubbleText;
+          showCatToast(bubbleText);
+        }
+      });
+    }
+
+    if (petHost) {
+      api.registerCatStage("pet", petHost, {
+        mode: "pet",
+        lazy: true,
+        onZoneTap: (info) => petReactionHandler(info)
+      });
+    }
+
+    if (musicHost) {
+      const musicStage = api.registerCatStage("music", musicHost, {
+        mode: "music",
+        lazy: true,
+        onZoneTap: ({ bubbleText }) => showCatToast(bubbleText)
+      });
+      if (musicStage) {
+        musicStage.setDancing(musicController.isPlaying());
+      }
+    }
+
+    const activeTheme = document.documentElement.dataset.theme || "pink-kitty";
+    api.updateAllCatThemes(activeTheme);
+    syncActiveCatStage();
+
+    // Pre-fetch real cat MP3/WAV bytes cleanly in background (zero autoplay)
+    window.addEventListener("pointerdown", () => api.catAudio.preloadClips(), { once: true, passive: true });
+  }
+
   function initPetKitty() {
     const kittyStage = document.getElementById("pet-kitty-btn");
     const actionBtn = document.getElementById("pet-action-btn");
     const reactionBox = document.getElementById("pet-reaction-msg");
+    const speechBubble = document.getElementById("pet-speech-bubble");
     const countEl = document.getElementById("pet-count");
     const miniHearts = document.getElementById("pet-mini-hearts");
     if (!kittyStage) return;
 
-    const MOODS = ["happy", "starry", "blep", "heart"];
-    const REACTIONS = [
-      "Purrrrr~ That hit the exact spot behind my ears! 😻",
-      "Meow! Officially promoting you to Best Pet-Giver Ever! 🐾",
-      "*happy blep* More head pats please, Birthday Human! 😛",
-      "My purr engine is now running at 5000 RPM! 💗",
-      "You have unlocked the Golden Ear Scratch badge! ⭐",
-      "10/10 technique. Will trade unlimited virtual hugs! 🤗"
-    ];
+    const ZONE_STATUS = {
+      head: "Purrrrr~ That hit the exact spot behind my ears! 😻",
+      ears: "Ooh ear scratches! My purr engine is at 5000 RPM! 🐾",
+      nose: "Boop! *funny sneeze* That tickled my nose! 😹",
+      belly: "That tickles! Belly rubs unlocked unlimited giggles! 🤗",
+      paw: "Meowww! High-paw, Miss Sneha! Soft pink toe beans! 🐾",
+      tail: "Hey! My fluffy tail is ticklish! Swish swish~ 🐱"
+    };
 
     let pets = 0;
     let moodTimer = null;
 
-    function triggerPet() {
+    function spawnMiniHearts(count = 4, emojiPool = ["💗", "🐾"]) {
+      if (!miniHearts || prefersReducedMotion()) return;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("span");
+        h.className = "mini-heart";
+        h.textContent = emojiPool[i % emojiPool.length];
+        h.style.setProperty("--hx", `${(Math.random() - 0.5) * 120}px`);
+        miniHearts.appendChild(h);
+        h.addEventListener("animationend", () => h.remove(), { once: true });
+      }
+    }
+
+    petReactionHandler = ({ zone = "head", bubbleText } = {}) => {
       pets += 1;
       if (countEl) countEl.textContent = String(pets);
 
-      const mood = MOODS[(pets - 1) % MOODS.length];
-      kittyStage.dataset.mood = mood;
+      kittyStage.dataset.mood = zone;
       kittyStage.classList.remove("is-purring");
       void kittyStage.offsetWidth;
       kittyStage.classList.add("is-purring");
 
-      if (reactionBox) {
-        reactionBox.textContent = `"${REACTIONS[(pets - 1) % REACTIONS.length]}"`;
-      }
+      const bubble = bubbleText || "Purrrrr!";
+      if (speechBubble) speechBubble.textContent = `"${bubble}"`;
+      if (reactionBox) reactionBox.textContent = `"${ZONE_STATUS[zone] || ZONE_STATUS.head}"`;
 
-      playMeowSfx(550 + (pets % 4) * 55);
-
-      if (miniHearts && !prefersReducedMotion()) {
-        for (let i = 0; i < 4; i++) {
-          const h = document.createElement("span");
-          h.className = "mini-heart";
-          h.textContent = i % 2 === 0 ? "💗" : "🐾";
-          h.style.setProperty("--hx", `${(Math.random() - 0.5) * 110}px`);
-          miniHearts.appendChild(h);
-          h.addEventListener("animationend", () => h.remove(), { once: true });
-        }
-      }
+      spawnMiniHearts(zone === "head" || zone === "belly" ? 6 : 4, zone === "nose" ? ["😹", "✨"] : ["💗", "🐾"]);
 
       window.clearTimeout(moodTimer);
       moodTimer = window.setTimeout(() => {
         kittyStage.dataset.mood = "normal";
         kittyStage.classList.remove("is-purring");
-      }, 1500);
+      }, 1550);
+    };
+
+    function triggerZone(zone = "head") {
+      const petStage = window.MeowWorldCat3D?.getCatStage("pet");
+      if (petStage) {
+        petStage.triggerReaction(zone);
+      } else {
+        playMeowSfx(550 + (pets % 4) * 55);
+        petReactionHandler({ zone, bubbleText: "Purrrrr!" });
+      }
     }
 
-    kittyStage.addEventListener("click", triggerPet);
-    actionBtn?.addEventListener("click", triggerPet);
+    actionBtn?.addEventListener("click", () => triggerZone("head"));
+
+    document.querySelectorAll("[data-pet-zone]").forEach((btn) => {
+      btn.addEventListener("click", () => triggerZone(btn.dataset.petZone || "head"));
+    });
+
+    document.querySelectorAll("[data-cat-mute-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const audio = window.MeowWorldCat3D?.catAudio;
+        if (!audio) return;
+        const muted = audio.toggleMute();
+        showCatToast(muted ? "Cat sounds muted 🔇" : "Cat sounds enabled 🔊");
+      });
+    });
+
+    if (window.MeowWorldCat3D) {
+      init3DBrownCatBridge();
+    } else {
+      window.addEventListener("meow-cat-3d-ready", init3DBrownCatBridge, { once: true });
+    }
   }
 
   /* -------------------- Section 5: Cat Meme Corner -------------------- */
@@ -1572,38 +1681,75 @@ Siddharth ❤️🐱`,
     toggleBtn.addEventListener("click", toggleEnvelope);
   }
 
-  /* -------------------- Desktop Paw-Print Cursor Trail -------------------- */
+  /* -------------------- Desktop + Phone Touch Paw-Print Trail & Tap Bursts -------------------- */
   function initCursorPawTrail() {
     const trailLayer = document.getElementById("paw-trail-layer");
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!trailLayer || !finePointer.matches) return;
+    if (!trailLayer) return;
 
     let lastTime = 0;
     let lastX = 0;
     let lastY = 0;
     let stepLeft = true;
 
+    function spawnPawMark(x, y, icon = "🐾", rotDeg = 0, className = "cursor-paw") {
+      if (trailLayer.childElementCount > 45) return;
+      const paw = document.createElement("span");
+      paw.className = className;
+      paw.textContent = icon;
+      paw.style.left = `${x}px`;
+      paw.style.top = `${y}px`;
+      paw.style.setProperty("--paw-rot", `${rotDeg}deg`);
+      trailLayer.appendChild(paw);
+      paw.addEventListener("animationend", () => paw.remove(), { once: true });
+    }
+
+    // Works seamlessly for BOTH mouse cursor hover AND phone finger slides!
     window.addEventListener(
       "pointermove",
       (event) => {
         if (prefersReducedMotion()) return;
         const now = performance.now();
         const dist = Math.hypot(event.clientX - lastX, event.clientY - lastY);
-        if (now - lastTime < 90 || dist < 30) return;
+        const minStep = event.pointerType === "touch" ? 24 : 30;
+        if (now - lastTime < 85 || dist < minStep) return;
 
         lastTime = now;
         lastX = event.clientX;
         lastY = event.clientY;
         stepLeft = !stepLeft;
 
-        const paw = document.createElement("span");
-        paw.className = "cursor-paw";
-        paw.textContent = "🐾";
-        paw.style.left = `${event.clientX + (stepLeft ? -6 : 6)}px`;
-        paw.style.top = `${event.clientY}px`;
-        paw.style.setProperty("--paw-rot", `${stepLeft ? -16 : 16}deg`);
-        trailLayer.appendChild(paw);
-        paw.addEventListener("animationend", () => paw.remove(), { once: true });
+        spawnPawMark(
+          event.clientX + (stepLeft ? -6 : 6),
+          event.clientY,
+          "🐾",
+          stepLeft ? -16 : 16,
+          "cursor-paw"
+        );
+      },
+      { passive: true }
+    );
+
+    // Phone & touch tap burst: every tap drops cute paw prints + mini heart around finger
+    window.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (prefersReducedMotion()) return;
+        if (event.target?.tagName === "INPUT") return;
+        lastX = event.clientX;
+        lastY = event.clientY;
+
+        const isTouch = event.pointerType === "touch" || event.pointerType === "pen";
+        const offsets = isTouch
+          ? [
+              { dx: -14, dy: -12, icon: "🐾", rot: -18 },
+              { dx: 16, dy: -10, icon: "🐾", rot: 20 },
+              { dx: 0, dy: -22, icon: "💗", rot: 0 }
+            ]
+          : [{ dx: 0, dy: -8, icon: "🐾", rot: stepLeft ? -14 : 14 }];
+
+        offsets.forEach((o) => {
+          spawnPawMark(event.clientX + o.dx, event.clientY + o.dy, o.icon, o.rot, "tap-paw-spark");
+        });
       },
       { passive: true }
     );
