@@ -11,15 +11,8 @@ const BIRTHDAY_CONFIG = {
   timeZone: "Asia/Kolkata",
   defaultTheme: "pink-kitty",
 
-  // Official audio tracks (Track 2 uses exact YouTube video DoM3DiFnXxM):
+  // Official birthday audio track (uses exact YouTube video DoM3DiFnXxM):
   tracks: {
-    meow: {
-      id: "meow",
-      title: "Meow Meow Give Me Milk – Version 1",
-      file: "assets/audio/meow-meow.mp3",
-      heading: "MEOW MEOW MUSIC ROOM FOR MISS SNEHA 🎵",
-      tease: "Miss Sneha, today's official background music is MEOW MEOW MEOW! 😂🐱"
-    },
     birthday: {
       id: "birthday",
       title: "MONTAGEM MIAU – Lenar (For Miss Sneha)",
@@ -96,7 +89,7 @@ Siddharth ❤️🐱`,
 
     const songDisplay = document.getElementById("song-title-display");
     if (songDisplay) {
-      songDisplay.textContent = `Now Selected: ${BIRTHDAY_CONFIG.tracks.meow.title}`;
+      songDisplay.textContent = `Selected: ${BIRTHDAY_CONFIG.tracks.birthday.title}`;
     }
 
     const letterBody = document.getElementById("secret-letter-body");
@@ -184,9 +177,9 @@ Siddharth ❤️🐱`,
     });
   }
 
-  // Music Room + Global Dual-Track Audio Controller (Local MP3 + Authorized YouTube Embed, NO Autoplay)
+  // Music Room + Birthday Audio Controller (Authorized YouTube Embed, NO Autoplay)
   const musicController = (() => {
-    let currentTrackId = "meow";
+    let currentTrackId = "birthday";
     let isPlaying = false;
     let volume = 0.75;
     const audioPool = {}; // { [trackId]: { audio, analyser, dataArray, connected } }
@@ -208,7 +201,7 @@ Siddharth ❤️🐱`,
     ];
 
     function getTrack() {
-      return BIRTHDAY_CONFIG.tracks[currentTrackId] || BIRTHDAY_CONFIG.tracks.meow;
+      return BIRTHDAY_CONFIG.tracks[currentTrackId] || BIRTHDAY_CONFIG.tracks.birthday;
     }
 
     async function checkLocalBirthdayMp3() {
@@ -811,6 +804,8 @@ Siddharth ❤️🐱`,
 
   /* -------------------- Section 1: Music Room Controls -------------------- */
   function initMusicRoom() {
+    musicController.selectTrack("birthday", false);
+
     document.getElementById("global-music-btn")?.addEventListener("click", () => musicController.toggle());
     document.getElementById("music-play-btn")?.addEventListener("click", () => musicController.play());
     document.getElementById("music-pause-btn")?.addEventListener("click", () => musicController.pause());
