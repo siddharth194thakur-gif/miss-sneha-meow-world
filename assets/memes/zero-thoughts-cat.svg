@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Empty-headed orange cat with floating sparkles and zero thoughts">
+  <rect width="240" height="190" rx="22" fill="#fff4d6"/>
+  <!-- Floating single braincell / cloud halo -->
+  <ellipse cx="120" cy="24" rx="26" ry="11" fill="#ffffff" stroke="#f09b48" stroke-width="2"/>
+  <circle cx="110" cy="22" r="2" fill="#ffb703"/>
+  <circle cx="120" cy="22" r="2" fill="#ff74a8"/>
+  <circle cx="130" cy="22" r="2" fill="#7bdff2"/>
+  <!-- Round empty-headed orange kitty -->
+  <ellipse cx="120" cy="146" rx="44" ry="32" fill="#ffbd78" stroke="#633a18" stroke-width="3"/>
+  <path d="M78 82 L68 44 L104 64 Z" fill="#ffbd78" stroke="#633a18" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M162 82 L172 44 L136 64 Z" fill="#ffbd78" stroke="#633a18" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="94" rx="46" ry="36" fill="#ffbd78" stroke="#633a18" stroke-width="3"/>
+  <!-- Far-apart derpy eyes -->
+  <circle cx="92" cy="92" r="6" fill="#3b210d"/>
+  <circle cx="148" cy="92" r="6" fill="#3b210d"/>
+  <circle cx="90" cy="90" r="2" fill="#ffffff"/>
+  <circle cx="146" cy="90" r="2" fill="#ffffff"/>
+  <!-- Tiny blep + rosy cheeks -->
+  <ellipse cx="82" cy="102" rx="7" ry="4" fill="#ff94b2"/>
+  <ellipse cx="158" cy="102" rx="7" ry="4" fill="#ff94b2"/>
+  <polygon points="117,98 123,98 120,102" fill="#ff6b9d"/>
+  <path d="M114 106 L114 114 C114 119 126 119 126 114 L126 106 Z" fill="#ff749e" stroke="#633a18" stroke-width="2"/>
+  <!-- Sparkles -->
+  <path d="M40 70 L43 62 L46 70 L54 73 L46 76 L43 84 L40 76 L32 73 Z" fill="#ff85b3"/>
+  <path d="M196 106 L199 98 L202 106 L210 109 L202 112 L199 120 L196 112 L188 109 Z" fill="#7bdff2"/>
+</svg>

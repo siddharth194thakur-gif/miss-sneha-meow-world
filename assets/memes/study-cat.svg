@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Cat staring blankly away from an open study book">
+  <rect width="240" height="190" rx="22" fill="#ffeaf3"/>
+  <!-- Study book -->
+  <path d="M36 146 L112 138 L112 174 L36 178 Z" fill="#ffffff" stroke="#573549" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M112 138 L188 146 L188 178 L112 174 Z" fill="#fff7fb" stroke="#573549" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="50" y1="154" x2="98" y2="150" stroke="#ffb3d1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="163" x2="96" y2="159" stroke="#ffb3d1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cat slumped behind book -->
+  <ellipse cx="122" cy="118" rx="42" ry="32" fill="#d9d7e6" stroke="#474359" stroke-width="3"/>
+  <path d="M84 72 L76 38 L106 56 Z" fill="#d9d7e6" stroke="#474359" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 72 L168 38 L138 56 Z" fill="#d9d7e6" stroke="#474359" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="122" cy="82" rx="40" ry="32" fill="#d9d7e6" stroke="#474359" stroke-width="3"/>
+  <!-- Blank thousand-yard stare eyes -->
+  <circle cx="104" cy="80" r="9" fill="#ffffff" stroke="#474359" stroke-width="2.4"/>
+  <circle cx="104" cy="80" r="2.2" fill="#474359"/>
+  <circle cx="140" cy="80" r="9" fill="#ffffff" stroke="#474359" stroke-width="2.4"/>
+  <circle cx="140" cy="80" r="2.2" fill="#474359"/>
+  <!-- Flat existential mouth -->
+  <polygon points="119,89 125,89 122,93" fill="#ff7aa8"/>
+  <line x1="112" y1="98" x2="132" y2="98" stroke="#474359" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Sweat drop -->
+  <path d="M170 60 C176 70 176 78 170 78 C164 78 164 70 170 60 Z" fill="#7bdff2" stroke="#474359" stroke-width="1.8"/>
+</svg>

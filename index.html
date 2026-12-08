@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink-kitty">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>MISS SNEHA'S MEOW WORLD 🐱💗</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to Meow Meow World</a>
+
+  <!-- Ambient floating hearts, paws, stars, and moving kitties -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+  <!-- Interactive heart-storm burst layer -->
+  <div id="heart-storm-layer" class="heart-storm-layer" aria-hidden="true"></div>
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <!-- Desktop paw-print cursor trail -->
+  <div id="paw-trail-layer" class="paw-trail-layer" aria-hidden="true"></div>
+
+  <!-- Accessible toast notifications for cat reactions -->
+  <div class="toast-region" role="region" aria-label="Cat reactions">
+    <div id="cat-toast" class="cat-toast" role="status" aria-live="polite" hidden>
+      <span class="cat-toast-icon" aria-hidden="true">🐾</span>
+      <span id="cat-toast-text" class="cat-toast-text"></span>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Global Controls -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Return to Miss Sneha's Meow World homepage">
+        <span class="brand-icon" aria-hidden="true">🐱</span>
+        <span class="brand-name">MISS SNEHA'S MEOW WORLD</span>
+      </button>
+
+      <div class="header-controls">
+        <button type="button" id="header-home-btn" class="pill-btn" hidden>
+          <span aria-hidden="true">🏠</span>
+          <span>Home</span>
+        </button>
+
+        <button type="button" id="global-music-btn" class="pill-btn" aria-pressed="false">
+          <span aria-hidden="true">🎵</span>
+          <span class="music-btn-label">Meow Song</span>
+        </button>
+
+        <button type="button" id="quick-theme-btn" class="pill-btn">
+          <span aria-hidden="true">🎨</span>
+          <span>Themes</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Theme Bar (always accessible at any time) -->
+    <div id="quick-theme-bar" class="quick-theme-bar" hidden>
+      <div class="quick-theme-inner" role="group" aria-label="Quick theme switcher">
+        <button type="button" class="theme-chip" data-theme-id="pink-kitty" aria-pressed="true"><span class="swatch s-pink" aria-hidden="true"></span>Pink Kitty</button>
+        <button type="button" class="theme-chip" data-theme-id="lavender-dream" aria-pressed="false"><span class="swatch s-lavender" aria-hidden="true"></span>Lavender Dream</button>
+        <button type="button" class="theme-chip" data-theme-id="orange-cat" aria-pressed="false"><span class="swatch s-orange" aria-hidden="true"></span>Orange Cat</button>
+        <button type="button" class="theme-chip" data-theme-id="black-cat" aria-pressed="false"><span class="swatch s-black" aria-hidden="true"></span>Black Cat</button>
+        <button type="button" class="theme-chip" data-theme-id="strawberry-cat" aria-pressed="false"><span class="swatch s-strawberry" aria-hidden="true"></span>Strawberry Cat</button>
+        <button type="button" class="theme-chip" data-theme-id="pastel-rainbow" aria-pressed="false"><span class="swatch s-rainbow" aria-hidden="true"></span>Pastel Rainbow</button>
+        <button type="button" class="theme-chip" data-theme-id="cloudy-sky" aria-pressed="false"><span class="swatch s-cloudy" aria-hidden="true"></span>Cloudy Sky</button>
+        <button type="button" class="theme-chip" data-theme-id="midnight-cat" aria-pressed="false"><span class="swatch s-midnight" aria-hidden="true"></span>Midnight Cat</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ==================== HOMEPAGE HUB ==================== -->
+    <section id="home-view" class="home-view" aria-labelledby="home-heading">
+      <!-- Floating whimsical decorations -->
+      <div class="home-decor" aria-hidden="true">
+        <span class="deco d1">🌸</span>
+        <span class="deco d2">⭐</span>
+        <span class="deco d3">🐾</span>
+        <span class="deco d4">💗</span>
+        <span class="deco d5">✨</span>
+        <span class="deco d6">🌼</span>
+      </div>
+
+      <div class="container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <div class="birthday-pill">
+              <span aria-hidden="true">🎁</span>
+              <span>MISS SNEHA'S MEOW WORLD 🐱💗 • Gift from <strong>Siddharth</strong></span>
+            </div>
+            <h1 id="home-heading" class="home-title">
+              Happy Birthday, <span data-friend-name>Miss Sneha</span>! 🎂🐾
+            </h1>
+            <p class="home-subtitle">
+              A tiny world of cats, hearts, happiness and unlimited meows, specially created for you!
+            </p>
+          </div>
+
+          <div class="welcome-kittens">
+            <button type="button" id="hub-mascot-btn" class="hub-mascot-btn" aria-label="Tap welcome kitty for a meow greeting">
+              <span id="hub-speech" class="hub-speech" aria-live="polite">Pick a cat world below! 🐾</span>
+              <svg class="hub-mascot-svg" viewBox="0 0 220 200" role="img" aria-label="Happy pastel birthday kitten waving hello">
+                <circle cx="110" cy="108" r="82" fill="rgba(255,255,255,0.65)"/>
+                <g class="mascot-tail">
+                  <path d="M150 152 C180 144 190 108 168 96" fill="none" stroke="#fff9fc" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M150 152 C180 144 190 108 168 96" fill="none" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="110" cy="142" rx="44" ry="36" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
+                <ellipse cx="110" cy="148" rx="26" ry="22" fill="#ffe6f0"/>
+                <g class="mascot-wave-paw">
+                  <path d="M68 134 C46 120 40 94 52 84 C62 76 72 90 76 116" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="136" cy="166" rx="14" ry="9" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
+                <ellipse cx="86" cy="166" rx="14" ry="9" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
+                <!-- Ears & party hat -->
+                <path d="M68 78 L58 38 L94 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M71 71 L65 49 L87 61 Z" fill="#ffa3c7"/>
+                <path d="M152 78 L162 38 L126 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M149 71 L155 49 L133 61 Z" fill="#ffa3c7"/>
+                <path d="M94 56 L110 18 L126 56 Z" fill="#ff74aa" stroke="#573549" stroke-width="2.8" stroke-linejoin="round"/>
+                <circle cx="110" cy="15" r="6" fill="#ffd166" stroke="#573549" stroke-width="2.2"/>
+                <!-- Face -->
+                <ellipse cx="110" cy="88" rx="46" ry="37" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
+                <circle cx="90" cy="86" r="7" fill="#46283a"/>
+                <circle cx="130" cy="86" r="7" fill="#46283a"/>
+                <circle cx="88" cy="83.5" r="2.5" fill="#ffffff"/>
+                <circle cx="128" cy="83.5" r="2.5" fill="#ffffff"/>
+                <ellipse cx="76" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.8"/>
+                <ellipse cx="144" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.8"/>
+                <polygon points="107,93 113,93 110,97" fill="#ff5e95"/>
+                <path d="M98 100 Q104 108 110 99 Q116 108 122 100" fill="none" stroke="#573549" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <!-- Cute roaming mini-kitten strip -->
+            <div class="roaming-kittens" aria-hidden="true">
+              <span class="roam-kitty rk1">🐈</span>
+              <span class="roam-kitty rk2">🐾</span>
+              <span class="roam-kitty rk3">🐱</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday Day Special Experience (ONLY visible on 23 November in Asia/Kolkata) -->
+        <div id="birthday-day-special" class="birthday-day-special" hidden aria-live="polite">
+          <div class="bday-balloons" aria-hidden="true">
+            <span class="balloon b1">🎈</span>
+            <span class="balloon b2">🎈</span>
+            <span class="balloon b3">🎈</span>
+            <span class="balloon b4">🎈</span>
+          </div>
+          <p class="bday-special-badge">🎂 23rd November Special Mode • Asia/Kolkata</p>
+          <h2 class="bday-special-title">IT'S MISS SNEHA'S SPECIAL DAY! 🎂</h2>
+          <p class="bday-special-sub">IT'S MISS SNEHA'S BIRTHDAY TODAY! Wishing you the happiest, sweetest, most meow-tastic birthday ever!</p>
+          <div class="bday-special-cats" aria-hidden="true">
+            <span>🥳🐱</span>
+            <span class="mini-candles-row">🕯️🕯️🕯️</span>
+            <span>🎂😸</span>
+          </div>
+          <button type="button" id="special-day-song-btn" class="cta-btn primary-cta">
+            <span>🎵 Tap to Play Miss Sneha's Birthday Song!</span>
+          </button>
+        </div>
+
+        <!-- Miss Sneha's Birthday Profile & Live Countdown -->
+        <section id="birthday-profile-section" class="birthday-profile-grid" aria-label="Miss Sneha's Birthday Profile and Countdown">
+          <div class="bday-profile-card">
+            <div class="bday-float-deco" aria-hidden="true">
+              <span>💗</span><span>🐾</span><span>🐱</span><span>💗</span>
+            </div>
+            <div class="bday-profile-header">
+              <span class="portal-badge">🎂 Birthday Profile</span>
+              <div class="mini-cake-anim" aria-hidden="true">
+                <span class="mc-flame">🕯️</span>
+                <span class="mc-cake">🎂</span>
+              </div>
+            </div>
+            <h2 class="bday-card-title">Miss Sneha</h2>
+            <dl class="bday-details-list">
+              <div><dt>Name</dt><dd>Sneha (Miss Sneha)</dd></div>
+              <div><dt>Birthday</dt><dd>23rd November</dd></div>
+              <div><dt>Date of Birth</dt><dd>23 November 2006</dd></div>
+              <div><dt>Current Age</dt><dd><strong id="sneha-age-display">--</strong> years young 🐾</dd></div>
+              <div><dt>Gift From</dt><dd>Siddharth ❤️🐾</dd></div>
+            </dl>
+            <div class="bday-cats-deco" aria-hidden="true">
+              <img src="assets/cats/happy-cat.svg" alt="" width="56" height="52">
+              <img src="assets/cats/tiny-kitten.svg" alt="" width="56" height="52">
+            </div>
+          </div>
+
+          <div class="bday-countdown-card">
+            <span class="portal-badge">♾️ Lifetime Annual Countdown • Asia/Kolkata (IST)</span>
+            <h2 id="countdown-heading" class="bday-card-title">Next Birthday of Miss Sneha 🎂</h2>
+            <p id="countdown-subtext" class="bday-countdown-sub">Counting down to 23rd November every year...</p>
+
+            <div id="countdown-boxes" class="countdown-boxes" aria-live="off">
+              <div class="cd-box"><span id="cd-days" class="cd-num">00</span><span class="cd-lbl">Days</span></div>
+              <div class="cd-box"><span id="cd-hours" class="cd-num">00</span><span class="cd-lbl">Hours</span></div>
+              <div class="cd-box"><span id="cd-minutes" class="cd-num">00</span><span class="cd-lbl">Minutes</span></div>
+              <div class="cd-box"><span id="cd-seconds" class="cd-num">00</span><span class="cd-lbl">Seconds</span></div>
+            </div>
+
+            <div id="countdown-today-banner" class="countdown-today-banner" hidden>
+              🎉 IT'S MISS SNEHA'S BIRTHDAY TODAY! 🎂🐱
+            </div>
+
+            <button type="button" id="jump-bday-song-btn" class="cta-btn primary-cta">
+              <span>🎶 Play Miss Sneha's Birthday Song</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Immediately Visible Grid of All 10 Mini-Worlds -->
+        <nav class="portals-nav" aria-label="Explore Meow Meow World sections">
+          <ul class="portals-grid">
+            <li class="portal-item p-music">
+              <button type="button" class="portal-card" data-open-world="music">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 1</span>
+                <span class="portal-emoji" aria-hidden="true">🎵🐱</span>
+                <h2 class="portal-title">Meow Meow Music Room for Miss Sneha</h2>
+                <p class="portal-desc">Hear "Meow Meow Give Me Milk" &amp; watch kitty dance to the beat!</p>
+                <span class="portal-cta">Enter &amp; Play 🎶</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-gallery">
+              <button type="button" class="portal-card" data-open-world="gallery">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 2</span>
+                <span class="portal-emoji" aria-hidden="true">🐈✨</span>
+                <h2 class="portal-title">Cat Gallery</h2>
+                <p class="portal-desc">10 unique kitties with funny moods &amp; reactions!</p>
+                <span class="portal-cta">Meet the Cats 🐾</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-hearts">
+              <button type="button" class="portal-card" data-open-world="hearts">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 3</span>
+                <span class="portal-emoji" aria-hidden="true">💗🐱</span>
+                <h2 class="portal-title">Send Me Hearts</h2>
+                <p class="portal-desc">Flood the screen with 100+ hearts &amp; unlimited meows!</p>
+                <span class="portal-cta">Send Hearts 💕</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-pet">
+              <button type="button" class="portal-card" data-open-world="pet">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 4</span>
+                <span class="portal-emoji" aria-hidden="true">🐾😻</span>
+                <h2 class="portal-title">Pet the Kitty</h2>
+                <p class="portal-desc">Tap for head pats, purrs, meows &amp; cute expressions!</p>
+                <span class="portal-cta">Pet Kitty 🫳</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-memes">
+              <button type="button" class="portal-card" data-open-world="memes">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 5</span>
+                <span class="portal-emoji" aria-hidden="true">😂🐈</span>
+                <h2 class="portal-title">Cat Meme Corner</h2>
+                <p class="portal-desc">3 AM brain, anti-study vibes &amp; zero-thought kitties!</p>
+                <span class="portal-cta">See Memes 😹</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-cake">
+              <button type="button" class="portal-card" data-open-world="cake">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 6</span>
+                <span class="portal-emoji" aria-hidden="true">🎂🕯️</span>
+                <h2 class="portal-title">Birthday Cake Zone</h2>
+                <p class="portal-desc">Click candles, make a wish &amp; trigger confetti!</p>
+                <span class="portal-cta">Make a Wish 🎉</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-game">
+              <button type="button" class="portal-card" data-open-world="game">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 7</span>
+                <span class="portal-emoji" aria-hidden="true">🎮🐾</span>
+                <h2 class="portal-title">Cat Mini Game</h2>
+                <p class="portal-desc">Catch popping kittens &amp; paws in 30 seconds!</p>
+                <span class="portal-cta">Play Game 🏆</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-themes">
+              <button type="button" class="portal-card" data-open-world="themes">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 8</span>
+                <span class="portal-emoji" aria-hidden="true">🎨🌈</span>
+                <h2 class="portal-title">Cat Theme Studio</h2>
+                <p class="portal-desc">Switch between 8 magical cat-inspired worlds!</p>
+                <span class="portal-cta">Pick Theme ✨</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-letter">
+              <button type="button" class="portal-card" data-open-world="letter">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Section 9</span>
+                <span class="portal-emoji" aria-hidden="true">💌🔒</span>
+                <h2 class="portal-title">Secret Birthday Letter</h2>
+                <p class="portal-desc">Unlock a special friendship message just for you!</p>
+                <span class="portal-cta">Unlock Note 💌</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-purrpedia">
+              <button type="button" class="portal-card portal-purrpedia" data-open-world="purrpedia">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Encyclopedia • 130+ Real Photos</span>
+                <span class="portal-emoji" aria-hidden="true">📖🐱</span>
+                <h2 class="portal-title">PURRPEDIA – THE WORLD OF CATS</h2>
+                <p class="portal-desc">Discover every little mystery of the feline world: 70 breeds, 45 wild species &amp; India's wild cats!</p>
+                <span class="portal-cta">Open Encyclopedia 📖</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE MINI-WORLD STAGE ==================== -->
+    <section id="world-stage" class="world-stage" aria-label="Interactive Cat World Experience" hidden>
+      <div class="container">
+        <div class="world-topbar">
+          <button type="button" id="back-home-btn" class="cta-btn secondary-cta back-home-btn">
+            <span aria-hidden="true">←</span>
+            <span>Back to Meow World</span>
+          </button>
+
+          <div class="world-switcher" role="tablist" aria-label="Switch between cat worlds">
+            <button type="button" role="tab" class="world-tab" data-world-tab="music" aria-selected="false">🎵 Music</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="gallery" aria-selected="false">🐈 Gallery</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="hearts" aria-selected="false">💗 Hearts</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="pet" aria-selected="false">🐾 Pet</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="memes" aria-selected="false">😂 Memes</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="cake" aria-selected="false">🎂 Cake</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="game" aria-selected="false">🎮 Game</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="themes" aria-selected="false">🎨 Themes</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="letter" aria-selected="false">💌 Letter</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="purrpedia" aria-selected="false">📖 Purrpedia</button>
+          </div>
+        </div>
+
+        <!-- ===== PANEL 1: MEOW MEOW MUSIC ROOM ===== -->
+        <article id="panel-music" class="world-panel music-room-panel" data-world-panel="music" hidden>
+          <div class="music-room-stage" id="music-room-stage" data-playing="false" data-track="meow">
+            <div class="music-notes-layer" aria-hidden="true">
+              <span class="m-note n1">🎵</span>
+              <span class="m-note n2">🎶</span>
+              <span class="m-note n3">🐾</span>
+              <span class="m-note n4">🎵</span>
+              <span class="m-note n5">🎈</span>
+              <span class="m-note n6">🎶</span>
+              <span class="m-note n7">💗</span>
+              <span class="m-note n8">🎂</span>
+            </div>
+
+            <p class="panel-kicker">🎧 Birthday Music Room</p>
+            <h2 class="panel-heading" id="music-room-heading">MEOW MEOW MUSIC ROOM FOR MISS SNEHA 🎵</h2>
+
+            <!-- Track Switcher: Track 1 & Track 2 -->
+            <div class="track-selector" role="group" aria-label="Choose birthday music track">
+              <button type="button" class="track-pill" data-track-id="meow" aria-pressed="true">
+                🎵 Track 1: Meow Meow Give Me Milk
+              </button>
+              <button type="button" class="track-pill" data-track-id="birthday" aria-pressed="false">
+                🎂 Track 2: MEOW MEOW HAPPY BIRTHDAY MISS SNEHA!
+              </button>
+            </div>
+
+            <p class="music-tease-msg" id="music-tease-msg">
+              Miss Sneha, today's official background music is MEOW MEOW MEOW! 😂🐱
+            </p>
+
+            <div class="song-badge" aria-live="polite">
+              <span aria-hidden="true">💿</span>
+              <span id="song-title-display">Now Selected: Meow Meow Give Me Milk – Version 1</span>
+            </div>
+
+            <!-- Birthday Celebratory Banners shown prominently on Birthday track / playback -->
+            <div id="birthday-song-banner" class="birthday-song-banner" hidden>
+              HAPPY BIRTHDAY MISS SNEHA! 🎂💗
+            </div>
+            <div class="meow-chant" id="meow-chant-display" aria-hidden="true">MEOW MEOW MEOWWW!</div>
+
+            <p class="panel-sub" id="music-status-text" aria-live="polite">
+              Press Play to dance to your birthday meow track!
+            </p>
+
+            <div class="dancer-wrap">
+              <div class="music-dancers-row">
+                <img
+                  src="assets/cats/happy-cat.svg"
+                  alt="Singing birthday kitten"
+                  class="singing-cat-img"
+                  width="120"
+                  height="110"
+                  data-fallback-emoji="🎤🐱"
+                >
+                <img
+                  src="assets/cats/dancing-cat.svg"
+                  alt="Dancing party cat grooving to the music"
+                  class="dancing-cat-img"
+                  id="dancing-cat-img"
+                  width="210"
+                  height="190"
+                  data-fallback-emoji="🐱💃🎶"
+                >
+                <div class="music-mini-cake" id="music-mini-cake" aria-hidden="true">
+                  <span class="mmc-candles">🕯️🕯️🕯️</span>
+                  <span class="mmc-body">🎂</span>
+                </div>
+              </div>
+
+              <div class="equalizer-bars" id="music-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div id="birthday-yt-stage" class="birthday-yt-stage" hidden>
+              <div class="birthday-yt-frame-wrap">
+                <div id="birthday-yt-player"></div>
+              </div>
+              <p class="birthday-yt-credit">
+                “This song is specially selected for you, Miss Sneha!” • <strong>MONTAGEM MIAU</strong> (Lenar) • Official YouTube Embed • Made with friendship and lots of meows — Siddharth ❤️
+              </p>
+            </div>
+
+            <div class="music-controls">
+              <button type="button" id="play-birthday-song-btn" class="cta-btn primary-cta">
+                PLAY MY BIRTHDAY SONG 🎵
+              </button>
+              <button type="button" id="music-play-btn" class="cta-btn primary-cta">▶ Play / Resume</button>
+              <button type="button" id="music-pause-btn" class="cta-btn secondary-cta">⏸ Pause</button>
+              <button type="button" id="music-replay-btn" class="cta-btn secondary-cta">🔁 Replay</button>
+            </div>
+
+            <div id="music-meow-reaction" class="music-meow-reaction" aria-live="polite" hidden></div>
+
+            <div class="volume-control">
+              <label for="music-volume">🔊 Volume</label>
+              <input type="range" id="music-volume" min="0" max="100" value="75">
+              <span id="music-volume-val">75%</span>
+            </div>
+
+            <div class="youtube-bonus">
+              <button
+                type="button"
+                id="toggle-yt-btn"
+                class="pill-btn"
+                aria-expanded="false"
+                aria-controls="yt-embed-wrap"
+              >
+                <span aria-hidden="true">📺</span>
+                <span>Bonus: Pinkfong – The Kitty Song (Official YouTube)</span>
+              </button>
+              <div id="yt-embed-wrap" class="yt-embed-wrap" hidden>
+                <iframe
+                  id="yt-kitty-frame"
+                  title="Pinkfong – The Kitty Song on YouTube"
+                  width="560"
+                  height="315"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 2: CAT GALLERY ===== -->
+        <article id="panel-gallery" class="world-panel gallery-panel" data-world-panel="gallery" hidden>
+          <div class="panel-head">
+            <p class="panel-kicker">🐈 10 Iconic Kitties</p>
+            <h2 class="panel-heading">The Royal Cat Gallery</h2>
+            <p class="panel-sub">Click any cat to trigger their reaction and hear a tiny meow!</p>
+          </div>
+          <div id="cat-gallery-grid" class="cat-gallery-grid" role="list"></div>
+        </article>
+
+        <!-- ===== PANEL 3: SEND ME HEARTS ===== -->
+        <article id="panel-hearts" class="world-panel hearts-panel" data-world-panel="hearts" hidden>
+          <div class="hearts-studio">
+            <p class="panel-kicker">💗 Love &amp; Friendship Overload</p>
+            <h2 class="panel-heading">Send Me Hearts!</h2>
+            <p class="panel-sub">Tap the buttons below to launch a gigantic wave of floating hearts, paws, and sparkles!</p>
+
+            <div class="heart-cat-wrap">
+              <img
+                src="assets/cats/heart-cat.svg"
+                alt="Cute cat hugging a giant pink heart"
+                class="heart-cat-img"
+                width="240"
+                height="220"
+                data-fallback-emoji="😻💗"
+              >
+            </div>
+
+            <p class="hearts-counter" aria-live="polite">
+              Hearts sent today: <strong id="hearts-sent-count">0</strong> 💖
+            </p>
+
+            <div class="hearts-actions">
+              <button type="button" id="send-100-hearts-btn" class="cta-btn primary-cta">Send 100 Hearts 💗</button>
+              <button type="button" id="more-hearts-btn" class="cta-btn secondary-cta">More Hearts! 💕</button>
+              <button type="button" id="unlimited-meows-btn" class="cta-btn secondary-cta" aria-pressed="false">
+                Unlimited Meows 🐱✨
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 4: PET THE KITTY ===== -->
+        <article id="panel-pet" class="world-panel pet-panel" data-world-panel="pet" hidden>
+          <div class="pet-studio">
+            <p class="panel-kicker">🐾 Cozy Cuddle Station</p>
+            <h2 class="panel-heading">Pet the Kitty!</h2>
+            <p class="panel-sub">Click or tap the kitten for head pats, purrs, soft meows, and new expressions!</p>
+
+            <button type="button" id="pet-kitty-btn" class="pet-kitty-stage" data-mood="normal" aria-label="Pet the kitty">
+              <div id="pet-mini-hearts" class="pet-mini-hearts" aria-hidden="true"></div>
+              <svg class="pet-kitty-svg" viewBox="0 0 240 210" role="img" aria-label="Interactive kitty waiting for pets">
+                <circle cx="120" cy="110" r="88" fill="rgba(255,255,255,0.65)"/>
+                <ellipse cx="120" cy="154" rx="58" ry="38" fill="#fff8fc" stroke="#573549" stroke-width="3.5"/>
+                <ellipse cx="120" cy="158" rx="34" ry="24" fill="#ffe6f0"/>
+                <!-- Ears -->
+                <path d="M68 84 L56 38 L98 62 Z" fill="#fff8fc" stroke="#573549" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M71 76 L64 50 L90 64 Z" fill="#ffa3c7"/>
+                <path d="M172 84 L184 38 L142 62 Z" fill="#fff8fc" stroke="#573549" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M169 76 L176 50 L150 64 Z" fill="#ffa3c7"/>
+                <!-- Head -->
+                <ellipse cx="120" cy="94" rx="56" ry="44" fill="#fff8fc" stroke="#573549" stroke-width="3.5"/>
+
+                <!-- Expression 1: Normal cute eyes -->
+                <g class="expr expr-normal">
+                  <circle cx="96" cy="90" r="8" fill="#46283a"/>
+                  <circle cx="144" cy="90" r="8" fill="#46283a"/>
+                  <circle cx="93" cy="87" r="3" fill="#fff"/>
+                  <circle cx="141" cy="87" r="3" fill="#fff"/>
+                  <path d="M108 108 Q114 115 120 107 Q126 115 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Expression 2: Happy purring arcs ^ ^ -->
+                <g class="expr expr-happy">
+                  <path d="M84 92 Q96 78 108 92" fill="none" stroke="#46283a" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M132 92 Q144 78 156 92" fill="none" stroke="#46283a" stroke-width="3.8" stroke-linecap="round"/>
+                  <path d="M106 108 Q120 120 134 108" fill="#ff82ad" stroke="#573549" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Expression 3: Starry-eyed -->
+                <g class="expr expr-starry">
+                  <text x="84" y="98" font-size="22" fill="#ffb703">★</text>
+                  <text x="134" y="98" font-size="22" fill="#ffb703">★</text>
+                  <path d="M108 108 Q114 116 120 107 Q126 116 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Expression 4: Silly blep -->
+                <g class="expr expr-blep">
+                  <circle cx="96" cy="90" r="8" fill="#46283a"/>
+                  <circle cx="93" cy="87" r="2.8" fill="#fff"/>
+                  <path d="M132 90 Q144 80 156 90" fill="none" stroke="#46283a" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M113 108 L113 121 C113 127 127 127 127 121 L127 108 Z" fill="#ff749e" stroke="#573549" stroke-width="2.2"/>
+                </g>
+
+                <!-- Expression 5: Heart eyes -->
+                <g class="expr expr-heart">
+                  <text x="83" y="97" font-size="22" fill="#ff4d8d">♥</text>
+                  <text x="133" y="97" font-size="22" fill="#ff4d8d">♥</text>
+                  <path d="M108 108 Q120 118 132 108" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Nose & rosy cheeks -->
+                <ellipse cx="80" cy="103" rx="9" ry="5" fill="#ff9cc2" opacity="0.8"/>
+                <ellipse cx="160" cy="103" rx="9" ry="5" fill="#ff9cc2" opacity="0.8"/>
+                <polygon points="116,100 124,100 120,105" fill="#ff5e95"/>
+                <!-- Paws -->
+                <ellipse cx="90" cy="178" rx="16" ry="10" fill="#fff8fc" stroke="#573549" stroke-width="3"/>
+                <ellipse cx="150" cy="178" rx="16" ry="10" fill="#fff8fc" stroke="#573549" stroke-width="3"/>
+              </svg>
+            </button>
+
+            <div class="pet-bubble" id="pet-reaction-msg" aria-live="polite">
+              "Go ahead, tap my head for instant serotonin!" 🐾
+            </div>
+
+            <div class="pet-stats">
+              <span>Head pats given: <strong id="pet-count">0</strong> 😻</span>
+              <button type="button" id="pet-action-btn" class="cta-btn primary-cta">Give Head Pat 🫳</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 5: CAT MEME CORNER ===== -->
+        <article id="panel-memes" class="world-panel memes-panel" data-world-panel="memes" hidden>
+          <div class="panel-head">
+            <p class="panel-kicker">😂 Certified Cat Humor</p>
+            <h2 class="panel-heading">Cat Meme Corner</h2>
+            <p class="panel-sub">Tap any meme for a hilarious bonus thought &amp; sound effect!</p>
+          </div>
+          <div id="memes-grid" class="memes-grid"></div>
+        </article>
+
+        <!-- ===== PANEL 6: BIRTHDAY CAKE ZONE ===== -->
+        <article id="panel-cake" class="world-panel cake-panel" data-world-panel="cake" hidden>
+          <div class="cake-zone-inner">
+            <p class="panel-kicker">🎂 Sweet Celebration</p>
+            <h2 class="panel-heading">Make a Wish, Miss Sneha! 🎂</h2>
+            <p class="panel-sub">Click individual candles to blow them out one by one, or press Make a Wish!</p>
+
+            <div class="cake-wrapper" id="birthday-cake" data-candles="lit">
+              <div class="candles-row" role="group" aria-label="Birthday candles">
+                <button type="button" class="candle c1" data-candle-lit="true" aria-label="Blow out candle 1">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="wax"></span>
+                </button>
+                <button type="button" class="candle c2" data-candle-lit="true" aria-label="Blow out candle 2">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="wax"></span>
+                </button>
+                <button type="button" class="candle c3" data-candle-lit="true" aria-label="Blow out candle 3">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="wax"></span>
+                </button>
+                <button type="button" class="candle c4" data-candle-lit="true" aria-label="Blow out candle 4">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="wax"></span>
+                </button>
+                <button type="button" class="candle c5" data-candle-lit="true" aria-label="Blow out candle 5">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="wax"></span>
+                </button>
+              </div>
+
+              <div class="cake-ears" aria-hidden="true">
+                <span class="cake-ear left"></span>
+                <span class="cake-ear right"></span>
+              </div>
+              <div class="cake-tier tier-top" aria-hidden="true">
+                <div class="frosting-drip"></div>
+                <div class="cake-face">
+                  <span class="cake-eye"></span>
+                  <span class="cake-smile">ω</span>
+                  <span class="cake-eye"></span>
+                </div>
+              </div>
+              <div class="cake-tier tier-bottom" aria-hidden="true">
+                <div class="frosting-drip"></div>
+                <div class="cake-sprinkles">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-plate" aria-hidden="true"></div>
+            </div>
+
+            <div class="cake-controls">
+              <button type="button" id="make-wish-btn" class="cta-btn primary-cta">
+                <span>Make a Wish!</span>
+                <span aria-hidden="true">🕯️💨</span>
+              </button>
+              <button type="button" id="relight-cake-btn" class="cta-btn secondary-cta" hidden>
+                <span>Relight Candles</span>
+                <span aria-hidden="true">✨🕯️</span>
+              </button>
+            </div>
+
+            <p id="wish-celebration-msg" class="wish-celebration-msg" aria-live="polite" hidden>
+              🎉 Yay, <span data-friend-name>Miss Sneha</span>! Your birthday wish just zoomed to the Cat Stars! May this year bring nonstop laughs, cozy naps, and infinite cute moments! 🐱🎂✨
+            </p>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 7: CAT MINI GAME ===== -->
+        <article id="panel-game" class="world-panel game-panel" data-world-panel="game" hidden>
+          <div class="game-shell">
+            <p class="panel-kicker">🎮 Arcade Kitty Challenge</p>
+            <h2 class="panel-heading">Catch the Kitties &amp; Paws!</h2>
+            <p class="panel-sub">Tap as many popping kittens and paw icons as you can in 30 seconds!</p>
+
+            <div class="game-hud">
+              <div class="hud-pill">Score: <strong id="game-score">0</strong></div>
+              <div class="hud-pill">Time: <strong id="game-timer">30</strong>s</div>
+              <div class="hud-pill">Best: <strong id="game-best">0</strong></div>
+            </div>
+
+            <div id="game-arena" class="game-arena" role="region" aria-label="Cat catching playfield">
+              <div id="game-start-overlay" class="game-overlay">
+                <p class="overlay-emoji" aria-hidden="true">🐱🐾✨</p>
+                <p>Ready to prove your cat-catching reflexes?</p>
+                <button type="button" id="game-start-btn" class="cta-btn primary-cta">Start 30s Game ▶</button>
+              </div>
+
+              <div id="game-over-overlay" class="game-overlay" hidden>
+                <p class="overlay-emoji" aria-hidden="true">🏆😻🎉</p>
+                <h3 class="game-over-title">Time's Up!</h3>
+                <p id="game-final-score" class="game-final-score"></p>
+                <p id="game-funny-rank" class="game-funny-rank"></p>
+                <button type="button" id="game-restart-btn" class="cta-btn primary-cta">Play Again 🔁</button>
+              </div>
+            </div>
+
+            <div class="game-footer-controls">
+              <button type="button" id="game-reset-inline-btn" class="cta-btn secondary-cta">Restart Round 🔁</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 8: CAT THEME STUDIO ===== -->
+        <article id="panel-themes" class="world-panel themes-panel" data-world-panel="themes" hidden>
+          <div class="panel-head">
+            <p class="panel-kicker">🎨 Magical Atmosphere</p>
+            <h2 class="panel-heading">Cat Theme Studio</h2>
+            <p class="panel-sub">Choose your favorite vibe — the entire Meow World transforms instantly!</p>
+          </div>
+          <div id="theme-studio-grid" class="theme-studio-grid"></div>
+        </article>
+
+        <!-- ===== PANEL 9: SECRET BIRTHDAY LETTER ===== -->
+        <article id="panel-letter" class="world-panel letter-panel" data-world-panel="letter" hidden>
+          <div class="letter-zone">
+            <p class="panel-kicker">💌 Top Secret Cat Delivery</p>
+            <h2 class="panel-heading">A Little Birthday Note for Miss Sneha 💌</h2>
+            <p class="panel-sub" id="letter-hint-text">Tap the locked envelope below to unlock and read your birthday note from Siddharth!</p>
+
+            <div class="envelope-stage">
+              <button
+                type="button"
+                id="envelope-trigger"
+                class="envelope-box"
+                data-open="false"
+                aria-expanded="false"
+                aria-controls="secret-letter-card"
+                aria-label="Open secret birthday envelope"
+              >
+                <span class="envelope-back"></span>
+
+                <span id="secret-letter-card" class="secret-letter" aria-hidden="true">
+                  <span class="letter-top-kittens" aria-hidden="true">🐱 💗 🐱</span>
+                  <span id="secret-letter-body" class="secret-letter-body"></span>
+                </span>
+
+                <span class="envelope-front"></span>
+                <span class="envelope-flap"></span>
+                <span class="wax-lock" aria-hidden="true">
+                  <span class="lock-icon">🔒</span>
+                  <span class="lock-paw">🐾</span>
+                </span>
+              </button>
+
+              <button type="button" id="toggle-letter-btn" class="cta-btn primary-cta">
+                <span>Unlock &amp; Open Envelope 💌</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 10: PURRPEDIA – BOOK COVER ===== -->
+        <article id="panel-purrpedia" class="world-panel purrpedia-cover-panel" data-world-panel="purrpedia" hidden>
+          <div class="cover-stage">
+            <div class="cover-header-note">
+              <p class="panel-kicker">🐱📖 Interactive Digital Encyclopedia</p>
+              <h2 class="panel-heading">PURRPEDIA – THE WORLD OF CATS</h2>
+              <p class="panel-sub">Discover every little mystery of the feline world.</p>
+            </div>
+
+            <div class="book-cover-card">
+              <div class="book-spine" aria-hidden="true">
+                <span>PURRPEDIA</span>
+                <span>🐾</span>
+              </div>
+
+              <div class="book-front-face">
+                <div class="book-cover-ornaments" aria-hidden="true">
+                  <span>🌸</span>
+                  <span>🐾</span>
+                  <span>✨</span>
+                  <span>🐾</span>
+                  <span>🌼</span>
+                </div>
+
+                <p class="book-edition-tag">Illustrated Edition • 70 Breeds • 45 Wild Species • India Special</p>
+                <h3 class="book-cover-title">PURRPEDIA</h3>
+                <p class="book-cover-submain">The World of Cats</p>
+                <p class="book-cover-tagline">An illustrated encyclopedia of the feline kingdom.</p>
+
+                <figure class="book-cover-photo-frame">
+                  <img
+                    src="assets/images/purrpedia-cover-kitten.jpg"
+                    alt="Adorable kitten featured on the cover of Purrpedia"
+                    width="340"
+                    height="240"
+                    loading="lazy"
+                  >
+                </figure>
+
+                <div class="book-cover-cats-strip" aria-hidden="true">
+                  <span>🐾</span><span>🐈</span><span>🌸</span><span>🐱</span><span>🐾</span>
+                </div>
+
+                <p class="book-dedication">
+                  Specially created for Miss Sneha<br>
+                  With friendship, from Siddharth ❤️
+                </p>
+
+                <button type="button" id="open-purrpedia-book-btn" class="cta-btn primary-cta open-book-btn">
+                  <span>OPEN THE BOOK 📖</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PURRPEDIA IMMERSIVE BOOK READER ==================== -->
+  <dialog id="purrpedia-reader-dialog" class="purrpedia-reader-dialog" aria-labelledby="reader-book-title">
+    <div class="reader-shell">
+      <header class="reader-topbar">
+        <div class="reader-topbar-left">
+          <button type="button" id="reader-close-btn" class="pill-btn reader-icon-pill" aria-label="Back to Book Cover">
+            <span aria-hidden="true">←</span>
+            <span class="reader-btn-label">Cover</span>
+          </button>
+          <button type="button" id="reader-toc-toggle" class="pill-btn reader-icon-pill" aria-expanded="true" aria-controls="reader-toc-drawer" aria-label="Toggle Table of Contents">
+            <span aria-hidden="true">📑</span>
+            <span class="reader-btn-label">Contents</span>
+          </button>
+          <button type="button" id="reader-search-toggle" class="pill-btn reader-icon-pill" aria-expanded="true" aria-controls="reader-search-bar" aria-label="Toggle Search and Filters">
+            <span aria-hidden="true">🔍</span>
+            <span class="reader-btn-label">Search</span>
+          </button>
+        </div>
+
+        <h1 id="reader-book-title" class="reader-brand-title">PURRPEDIA 📖</h1>
+
+        <div class="reader-topbar-right">
+          <button type="button" id="reader-bookmarks-filter" class="pill-btn reader-icon-pill" aria-pressed="false" aria-label="Show bookmarked cats">
+            <span aria-hidden="true">⭐</span>
+            <span class="reader-btn-label">Saved</span>
+            <span>(<span id="reader-bookmark-count">0</span>)</span>
+          </button>
+          <span class="reader-progress-text" id="reader-page-indicator">1 / 1</span>
+        </div>
+      </header>
+
+      <div class="reader-progress-track" aria-hidden="true">
+        <div id="reader-progress-fill" class="reader-progress-fill"></div>
+      </div>
+
+      <div id="reader-search-bar" class="reader-search-bar">
+        <search class="reader-search-wrap">
+          <label for="purrpedia-search-input" class="visually-hidden">Search cat breeds and wild species</label>
+          <input
+            type="search"
+            id="purrpedia-search-input"
+            class="purrpedia-search-input"
+            placeholder="Search Persian, Tiger, Maine Coon, Snow Leopard, Fishing Cat..."
+          >
+        </search>
+
+        <div class="reader-filter-chips" role="group" aria-label="Filter encyclopedia entries">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="domestic" aria-pressed="false">Domestic Cats</button>
+          <button type="button" class="filter-chip" data-filter="wild" aria-pressed="false">Wild Cats</button>
+          <button type="button" class="filter-chip" data-filter="india" aria-pressed="false">Indian Wild Cats</button>
+          <button type="button" class="filter-chip" data-filter="long" aria-pressed="false">Long-haired</button>
+          <button type="button" class="filter-chip" data-filter="short" aria-pressed="false">Short-haired</button>
+          <button type="button" class="filter-chip" data-filter="hairless" aria-pressed="false">Hairless</button>
+          <button type="button" class="filter-chip" data-filter="large" aria-pressed="false">Large Cats</button>
+          <button type="button" class="filter-chip" data-filter="small-wild" aria-pressed="false">Small Wild Cats</button>
+        </div>
+      </div>
+
+      <div class="reader-body">
+        <aside id="reader-toc-drawer" class="reader-toc-drawer" aria-label="Table of Contents">
+          <div class="toc-header">
+            <h2>Table of Contents</h2>
+          </div>
+          <nav id="reader-toc-list" class="reader-toc-list"></nav>
+        </aside>
+
+        <div class="reader-main-col">
+          <div class="reader-page-area" id="reader-page-area">
+            <!-- Instant search results bar when user types/filters -->
+            <div id="reader-search-results" class="reader-search-results" hidden></div>
+
+            <!-- Cream-paper PDF-style book page -->
+            <article id="book-page-viewport" class="book-page-paper" aria-live="polite"></article>
+          </div>
+
+          <footer class="reader-page-footer">
+            <button type="button" id="reader-prev-btn" class="cta-btn secondary-cta reader-nav-btn">
+              <span aria-hidden="true">←</span>
+              <span>Prev</span>
+            </button>
+
+            <span id="reader-footer-page-num" class="footer-page-num">Page 1</span>
+
+            <button type="button" id="reader-next-btn" class="cta-btn primary-cta reader-nav-btn">
+              <span>Next</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Image Lightbox Modal -->
+  <dialog id="purrpedia-lightbox" class="purrpedia-lightbox" aria-label="Full photograph view" closedby="any">
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close-btn" class="pill-btn lightbox-close">✕ Close Photo</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <section class="signature-section" aria-label="Birthday signature from Siddharth">
+    <div class="container">
+      <div class="signature-card">
+        <div class="signature-paws" aria-hidden="true">🐱 💗 🐾</div>
+        <p class="signature-lines signature-final-msg">
+          Happy Birthday, Miss Sneha! 🐱<br><br>
+          This little world of cats, music and happiness was made especially for you.<br>
+          Hope you keep smiling and have countless beautiful memories.<br>
+          And remember, every birthday deserves unlimited MEOW MEOW MEOW!<br><br>
+          With friendship and lots of paws,<br>
+          <strong class="signature-name">Siddharth ❤️</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-paws" aria-hidden="true">
+        <span>🐾</span><span>💗</span><span>🐱</span><span>🌸</span><span>🐾</span>
+      </div>
+      <p>Made especially for <span data-friend-name>Miss Sneha</span>, with lots of love and friendship – Siddharth.</p>
+    </div>
+  </footer>
+
+  <script src="js/purrpedia-chapters.js"></script>
+  <script src="js/purrpedia-domestic.js"></script>
+  <script src="js/purrpedia-wild.js"></script>
+  <script src="js/purrpedia-india.js"></script>
+  <script src="js/purrpedia-reader.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

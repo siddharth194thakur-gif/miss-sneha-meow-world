@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Puffy grumpy cat with tiny angry eyebrows">
+  <circle cx="110" cy="108" r="80" fill="#ffe2e6" opacity="0.7"/>
+  <!-- Swishing fluffy tail -->
+  <path d="M156 146 C188 140 194 108 176 96 C164 88 158 104 166 114" fill="#8b889e" stroke="#3c3748" stroke-width="3" stroke-linecap="round"/>
+  <!-- Puffed body -->
+  <ellipse cx="110" cy="138" rx="48" ry="38" fill="#a29fb5" stroke="#3c3748" stroke-width="3"/>
+  <ellipse cx="110" cy="144" rx="28" ry="26" fill="#fff7fa"/>
+  <!-- Ears -->
+  <path d="M62 82 L50 40 L92 64 Z" fill="#a29fb5" stroke="#3c3748" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M65 74 L58 50 L83 64 Z" fill="#ffa8c2"/>
+  <path d="M158 82 L170 40 L128 64 Z" fill="#a29fb5" stroke="#3c3748" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M155 74 L162 50 L137 64 Z" fill="#ffa8c2"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="94" rx="46" ry="38" fill="#a29fb5" stroke="#3c3748" stroke-width="3"/>
+  <!-- Tuxedo cheek fluff -->
+  <path d="M66 100 Q88 94 110 108 Q132 94 154 100 C150 124 130 132 110 132 C90 132 70 124 66 100 Z" fill="#fff7fa"/>
+  <!-- Grumpy eyebrows -->
+  <path d="M78 78 L98 87" stroke="#3c3748" stroke-width="4" stroke-linecap="round"/>
+  <path d="M142 78 L122 87" stroke="#3c3748" stroke-width="4" stroke-linecap="round"/>
+  <!-- Big glare eyes -->
+  <circle cx="88" cy="92" r="7.5" fill="#3c3748"/>
+  <circle cx="132" cy="92" r="7.5" fill="#3c3748"/>
+  <circle cx="86" cy="89.5" r="2.5" fill="#ffffff"/>
+  <circle cx="130" cy="89.5" r="2.5" fill="#ffffff"/>
+  <!-- Cute pink nose + grumpy ^ mouth -->
+  <polygon points="106,101 114,101 110,106" fill="#ff739b"/>
+  <path d="M100 113 Q110 106 120 113" fill="none" stroke="#3c3748" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Crossed little paws -->
+  <ellipse cx="94" cy="144" rx="14" ry="9" transform="rotate(-12 94 144)" fill="#fff7fa" stroke="#3c3748" stroke-width="2.8"/>
+  <ellipse cx="126" cy="144" rx="14" ry="9" transform="rotate(12 126 144)" fill="#fff7fa" stroke="#3c3748" stroke-width="2.8"/>
+  <!-- Cartoon puff mark -->
+  <path d="M168 48 Q162 56 170 62 M176 44 Q171 53 179 58 M163 60 Q171 62 175 68" fill="none" stroke="#ff5c7c" stroke-width="3" stroke-linecap="round"/>
+</svg>

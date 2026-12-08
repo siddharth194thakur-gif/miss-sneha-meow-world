@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" role="img" aria-label="Little cat peeking over the edge">
+  <!-- Ears -->
+  <path d="M40 58 L30 14 L70 36 Z" fill="#fff7fb" stroke="#4f3244" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M43 49 L37 25 L62 38 Z" fill="#ffa3c7"/>
+  <path d="M140 58 L150 14 L110 36 Z" fill="#fff7fb" stroke="#4f3244" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M137 49 L143 25 L118 38 Z" fill="#ffa3c7"/>
+  <!-- Peeking head -->
+  <path d="M32 108 C30 56 54 32 90 32 C126 32 150 56 148 108 Z" fill="#fff7fb" stroke="#4f3244" stroke-width="3.2"/>
+  <!-- Curious eyes -->
+  <circle cx="68" cy="66" r="7.5" fill="#4f3244"/>
+  <circle cx="112" cy="66" r="7.5" fill="#4f3244"/>
+  <circle cx="65.5" cy="63.5" r="2.8" fill="#ffffff"/>
+  <circle cx="109.5" cy="63.5" r="2.8" fill="#ffffff"/>
+  <!-- Cheeks & nose -->
+  <ellipse cx="55" cy="76" rx="6" ry="3.5" fill="#ff9cc2" opacity="0.8"/>
+  <ellipse cx="125" cy="76" rx="6" ry="3.5" fill="#ff9cc2" opacity="0.8"/>
+  <polygon points="87,74 93,74 90,78" fill="#ff6b9d"/>
+  <path d="M83 82 Q90 87 97 82" fill="none" stroke="#4f3244" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Little paws gripping the ledge -->
+  <ellipse cx="48" cy="98" rx="13" ry="9" fill="#fff7fb" stroke="#4f3244" stroke-width="3"/>
+  <ellipse cx="132" cy="98" rx="13" ry="9" fill="#fff7fb" stroke="#4f3244" stroke-width="3"/>
+</svg>

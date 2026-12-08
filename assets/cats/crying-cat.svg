@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Comically dramatic crying cat with big watery anime eyes">
+  <circle cx="110" cy="108" r="80" fill="#dff0ff" opacity="0.85"/>
+  <!-- Body -->
+  <ellipse cx="110" cy="144" rx="40" ry="34" fill="#eef4ff" stroke="#3c4f6e" stroke-width="3"/>
+  <!-- Droopy ears -->
+  <path d="M68 78 L50 56 L88 64 Z" fill="#eef4ff" stroke="#3c4f6e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M152 78 L170 56 L132 64 Z" fill="#eef4ff" stroke="#3c4f6e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="36" fill="#eef4ff" stroke="#3c4f6e" stroke-width="3"/>
+  <!-- Big watery pleading eyes -->
+  <circle cx="88" cy="86" r="11" fill="#2b3a55"/>
+  <circle cx="132" cy="86" r="11" fill="#2b3a55"/>
+  <circle cx="84" cy="82" r="4" fill="#ffffff"/>
+  <circle cx="128" cy="82" r="4" fill="#ffffff"/>
+  <circle cx="91" cy="90" r="2.2" fill="#99d6ff"/>
+  <circle cx="135" cy="90" r="2.2" fill="#99d6ff"/>
+  <!-- Cute cartoon tear streams -->
+  <path d="M84 97 Q82 114 86 128" fill="none" stroke="#7cc6ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M136 97 Q138 114 134 128" fill="none" stroke="#7cc6ff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Tiny wobbly mouth -->
+  <polygon points="107,95 113,95 110,99" fill="#ff8fb8"/>
+  <path d="M99 106 Q104 101 110 106 Q116 101 121 106" fill="none" stroke="#3c4f6e" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Paws up near cheeks -->
+  <ellipse cx="86" cy="144" rx="11" ry="8" fill="#ffffff" stroke="#3c4f6e" stroke-width="2.6"/>
+  <ellipse cx="134" cy="144" rx="11" ry="8" fill="#ffffff" stroke="#3c4f6e" stroke-width="2.6"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Magical sleek black cat with golden moon eyes and stars">
+  <circle cx="110" cy="108" r="80" fill="#d8c8ff" opacity="0.55"/>
+  <!-- Swishing black tail -->
+  <path d="M146 152 C180 144 188 106 164 94 C150 88 148 104 158 112" fill="none" stroke="#252333" stroke-width="13" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="110" cy="142" rx="38" ry="34" fill="#252333" stroke="#13111c" stroke-width="3"/>
+  <!-- Crescent moon charm collar -->
+  <path d="M84 118 Q110 128 136 118" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="110" cy="128" r="6" fill="#ffd166"/>
+  <!-- Ears -->
+  <path d="M68 78 L58 34 L94 58 Z" fill="#252333" stroke="#13111c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 70 L64 46 L86 58 Z" fill="#6b5b95"/>
+  <path d="M152 78 L162 34 L126 58 Z" fill="#252333" stroke="#13111c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 70 L156 46 L134 58 Z" fill="#6b5b95"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="36" fill="#252333" stroke="#13111c" stroke-width="3"/>
+  <!-- Glowing golden eyes -->
+  <ellipse cx="88" cy="88" rx="9" ry="10" fill="#ffd166"/>
+  <ellipse cx="132" cy="88" rx="9" ry="10" fill="#ffd166"/>
+  <ellipse cx="88" cy="88" rx="3.5" ry="7" fill="#13111c"/>
+  <ellipse cx="132" cy="88" rx="3.5" ry="7" fill="#13111c"/>
+  <circle cx="85" cy="84" r="2" fill="#ffffff"/>
+  <circle cx="129" cy="84" r="2" fill="#ffffff"/>
+  <!-- Tiny pink nose & cute w smile -->
+  <polygon points="107,96 113,96 110,100" fill="#ff8fb8"/>
+  <path d="M100 103 Q105 109 110 102 Q115 109 120 103" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Paws -->
+  <ellipse cx="88" cy="164" rx="11" ry="7" fill="#2f2c40" stroke="#13111c" stroke-width="2.5"/>
+  <ellipse cx="132" cy="164" rx="11" ry="7" fill="#2f2c40" stroke="#13111c" stroke-width="2.5"/>
+  <!-- Magic stars -->
+  <path d="M40 60 L43 52 L46 60 L54 63 L46 66 L43 74 L40 66 L32 63 Z" fill="#ffd166"/>
+  <path d="M178 48 L180 42 L182 48 L188 50 L182 52 L180 58 L178 52 L172 50 Z" fill="#e2e8f0"/>
+</svg>

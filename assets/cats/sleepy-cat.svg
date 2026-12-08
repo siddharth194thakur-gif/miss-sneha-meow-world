@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Sleepy cat curled up on a crescent pillow">
+  <defs>
+    <radialGradient id="sleepyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e9ddff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e9ddff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="105" r="82" fill="url(#sleepyGlow)"/>
+  <!-- Starry cloud cushion -->
+  <ellipse cx="110" cy="154" rx="76" ry="22" fill="#c7b5f5" stroke="#4d3b6b" stroke-width="3"/>
+  <ellipse cx="110" cy="149" rx="68" ry="16" fill="#dfd4ff"/>
+  <!-- Curled sleeping cat body -->
+  <path d="M56 142 C46 112 72 86 114 86 C154 86 172 110 164 138 C156 154 70 156 56 142 Z" fill="#fffaf6" stroke="#4d3b6b" stroke-width="3"/>
+  <!-- Tail wrapped around -->
+  <path d="M158 134 C178 134 182 152 152 154 C132 156 114 152 104 148" fill="#f2e6ff" stroke="#4d3b6b" stroke-width="3" stroke-linecap="round"/>
+  <!-- Ears -->
+  <path d="M62 94 L56 64 L84 82 Z" fill="#fffaf6" stroke="#4d3b6b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 89 L60 72 L77 82 Z" fill="#ffb8d9"/>
+  <path d="M114 82 L126 58 L138 86 Z" fill="#fffaf6" stroke="#4d3b6b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M118 82 L125 67 L133 84 Z" fill="#ffb8d9"/>
+  <!-- Head -->
+  <ellipse cx="96" cy="105" rx="34" ry="28" fill="#fffaf6" stroke="#4d3b6b" stroke-width="3"/>
+  <!-- Lavender forehead stripe -->
+  <path d="M90 78 Q96 86 102 78" fill="none" stroke="#b39ddb" stroke-width="3" stroke-linecap="round"/>
+  <!-- Closed sleepy eyes -->
+  <path d="M77 104 Q84 111 91 104" fill="none" stroke="#4d3b6b" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M101 104 Q108 111 115 104" fill="none" stroke="#4d3b6b" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Rosy cheeks & tiny nose -->
+  <ellipse cx="73" cy="112" rx="6" ry="3.5" fill="#ffb3cf" opacity="0.8"/>
+  <ellipse cx="118" cy="112" rx="6" ry="3.5" fill="#ffb3cf" opacity="0.8"/>
+  <polygon points="94,110 98,110 96,113" fill="#ff7aa8"/>
+  <path d="M92 116 Q96 119 100 116" fill="none" stroke="#4d3b6b" stroke-width="2" stroke-linecap="round"/>
+  <!-- Paws tucked -->
+  <ellipse cx="82" cy="134" rx="11" ry="7" fill="#fffaf6" stroke="#4d3b6b" stroke-width="2.5"/>
+  <ellipse cx="109" cy="135" rx="11" ry="7" fill="#fffaf6" stroke="#4d3b6b" stroke-width="2.5"/>
+  <!-- Zzz & stars -->
+  <text x="142" y="66" font-family="sans-serif" font-weight="800" font-size="18" fill="#7c5cbf">Z</text>
+  <text x="157" y="50" font-family="sans-serif" font-weight="800" font-size="14" fill="#9a7ee0">z</text>
+  <text x="169" y="38" font-family="sans-serif" font-weight="800" font-size="11" fill="#b79ef5">z</text>
+  <path d="M40 54 L43 46 L46 54 L54 57 L46 60 L43 68 L40 60 L32 57 Z" fill="#ffd966"/>
+  <circle cx="176" cy="96" r="4" fill="#ffd966"/>
+</svg>

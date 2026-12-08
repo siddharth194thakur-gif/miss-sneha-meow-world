@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Dancing cat wearing a tiny party hat">
+  <circle cx="110" cy="108" r="80" fill="#fff0c7" opacity="0.8"/>
+  <!-- Tail curled like a treble wiggle -->
+  <path d="M142 152 C174 150 182 118 164 106 C152 98 148 112 156 118" fill="none" stroke="#e28c45" stroke-width="11" stroke-linecap="round"/>
+  <path d="M142 152 C174 150 182 118 164 106 C152 98 148 112 156 118" fill="none" stroke="#5c3822" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dancing body tilted -->
+  <ellipse cx="108" cy="136" rx="34" ry="38" transform="rotate(-8 108 136)" fill="#ffb974" stroke="#5c3822" stroke-width="3"/>
+  <ellipse cx="108" cy="140" rx="20" ry="26" transform="rotate(-8 108 140)" fill="#fff6eb"/>
+  <!-- Raised dancing paws -->
+  <path d="M78 122 C54 108 48 86 60 78 C70 72 78 90 84 112" fill="#ffb974" stroke="#5c3822" stroke-width="3" stroke-linecap="round"/>
+  <path d="M136 118 C158 100 168 78 156 70 C146 64 138 82 132 106" fill="#ffb974" stroke="#5c3822" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dancing feet -->
+  <ellipse cx="90" cy="174" rx="13" ry="8" transform="rotate(-14 90 174)" fill="#fff6eb" stroke="#5c3822" stroke-width="2.8"/>
+  <ellipse cx="128" cy="172" rx="13" ry="8" transform="rotate(14 128 172)" fill="#fff6eb" stroke="#5c3822" stroke-width="2.8"/>
+  <!-- Ears -->
+  <path d="M72 76 L62 44 L94 62 Z" fill="#ffb974" stroke="#5c3822" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M73 71 L68 51 L88 62 Z" fill="#ff9ebb"/>
+  <path d="M144 72 L152 40 L122 58 Z" fill="#ffb974" stroke="#5c3822" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M142 67 L146 48 L128 59 Z" fill="#ff9ebb"/>
+  <!-- Head -->
+  <ellipse cx="108" cy="86" rx="40" ry="33" fill="#ffb974" stroke="#5c3822" stroke-width="3"/>
+  <!-- Party hat! -->
+  <path d="M93 56 L110 20 L127 56 Z" fill="#ff6fa5" stroke="#5c3822" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="110" cy="18" r="6" fill="#ffe169" stroke="#5c3822" stroke-width="2"/>
+  <circle cx="106" cy="43" r="3" fill="#fff"/>
+  <circle cx="115" cy="48" r="2.5" fill="#ffe169"/>
+  <!-- Happy sparkling eyes & w smile -->
+  <path d="M84 84 Q91 75 98 84" fill="none" stroke="#5c3822" stroke-width="3" stroke-linecap="round"/>
+  <path d="M118 84 Q125 75 132 84" fill="none" stroke="#5c3822" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="80" cy="92" rx="6" ry="3.5" fill="#ff84a6" opacity="0.8"/>
+  <ellipse cx="136" cy="92" rx="6" ry="3.5" fill="#ff84a6" opacity="0.8"/>
+  <polygon points="105,90 111,90 108,94" fill="#ff5e8e"/>
+  <path d="M99 97 Q108 106 117 97" fill="#ff7b9c" stroke="#5c3822" stroke-width="2.2"/>
+  <!-- Music notes -->
+  <path d="M36 60 L36 38 L50 34 L50 54" fill="none" stroke="#ff6fa5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="61" r="5" fill="#ff6fa5"/>
+  <circle cx="46" cy="56" r="5" fill="#ff6fa5"/>
+  <path d="M180 54 L180 34 L190 38" fill="none" stroke="#7c6cf0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="176" cy="56" r="5" fill="#7c6cf0"/>
+</svg>

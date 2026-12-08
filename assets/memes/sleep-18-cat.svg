@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Cozy cat wrapped like a burrito in a pastel blanket">
+  <rect width="240" height="190" rx="22" fill="#efe6ff"/>
+  <!-- Blanket burrito roll -->
+  <ellipse cx="120" cy="136" rx="76" ry="36" fill="#c8b2ff" stroke="#4f3b78" stroke-width="3"/>
+  <path d="M52 132 Q120 156 188 132" fill="none" stroke="#a485f5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 148 Q120 166 176 148" fill="none" stroke="#dfd3ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Kitty head poking out -->
+  <path d="M84 88 L76 54 L106 72 Z" fill="#fffaf6" stroke="#4f3b78" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M156 88 L164 54 L134 72 Z" fill="#fffaf6" stroke="#4f3b78" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="120" cy="96" rx="38" ry="30" fill="#fffaf6" stroke="#4f3b78" stroke-width="3"/>
+  <!-- Ultra sleepy closed eyes -->
+  <path d="M98 96 Q105 103 112 96" fill="none" stroke="#4f3b78" stroke-width="3" stroke-linecap="round"/>
+  <path d="M128 96 Q135 103 142 96" fill="none" stroke="#4f3b78" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="94" cy="104" rx="5.5" ry="3" fill="#ff9cc2"/>
+  <ellipse cx="146" cy="104" rx="5.5" ry="3" fill="#ff9cc2"/>
+  <polygon points="118,101 122,101 120,104" fill="#ff73a5"/>
+  <!-- Zzz -->
+  <text x="172" y="54" font-family="sans-serif" font-weight="800" font-size="18" fill="#7c5cbf">Z</text>
+  <text x="188" y="40" font-family="sans-serif" font-weight="800" font-size="13" fill="#9a7ee0">z</text>
+</svg>

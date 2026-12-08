@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Hungry calico cat eyeing a giant cupcake">
+  <circle cx="110" cy="108" r="80" fill="#ffe8d6" opacity="0.8"/>
+  <!-- Cat body -->
+  <ellipse cx="96" cy="136" rx="44" ry="38" fill="#fffaf5" stroke="#4f372b" stroke-width="3"/>
+  <!-- Calico patches -->
+  <path d="M62 122 C74 118 82 134 72 148 C60 152 54 134 62 122 Z" fill="#ffb168"/>
+  <path d="M124 128 C138 122 142 146 128 156 C116 154 114 136 124 128 Z" fill="#5e4c46"/>
+  <!-- Ears -->
+  <path d="M56 76 L48 42 L82 60 Z" fill="#ffb168" stroke="#4f372b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M134 76 L142 42 L108 60 Z" fill="#5e4c46" stroke="#4f372b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="96" cy="88" rx="40" ry="34" fill="#fffaf5" stroke="#4f372b" stroke-width="3"/>
+  <path d="M56 76 C64 56 88 54 94 74 C82 82 66 86 56 76 Z" fill="#ffb168"/>
+  <!-- Huge starry eyes -->
+  <circle cx="80" cy="88" r="8" fill="#3a2920"/>
+  <circle cx="114" cy="88" r="8" fill="#3a2920"/>
+  <circle cx="77" cy="85" r="3" fill="#ffffff"/>
+  <circle cx="111" cy="85" r="3" fill="#ffffff"/>
+  <circle cx="83" cy="91" r="1.4" fill="#ffe169"/>
+  <circle cx="117" cy="91" r="1.4" fill="#ffe169"/>
+  <!-- Drool / happy hungry mouth -->
+  <polygon points="94,95 100,95 97,99" fill="#ff769c"/>
+  <path d="M89 102 Q97 109 105 102" fill="none" stroke="#4f372b" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="101" cy="109" rx="3" ry="5" fill="#9ee5ff"/>
+  <!-- Fork in paw -->
+  <path d="M56 138 L44 102" stroke="#9aa3b2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M39 94 L41 103 M44 92 L44 102 M49 94 L47 103" stroke="#9aa3b2" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="58" cy="140" rx="11" ry="8" fill="#fffaf5" stroke="#4f372b" stroke-width="2.8"/>
+  <!-- Giant Cupcake -->
+  <path d="M140 144 L182 144 L176 174 L146 174 Z" fill="#ff9cc2" stroke="#4f372b" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M135 144 C132 126 148 114 161 114 C176 114 190 126 187 144 Z" fill="#fff0f5" stroke="#4f372b" stroke-width="2.8"/>
+  <circle cx="161" cy="110" r="8" fill="#ff5177" stroke="#4f372b" stroke-width="2.2"/>
+  <circle cx="152" cy="130" r="2.5" fill="#ffd166"/>
+  <circle cx="170" cy="132" r="2.5" fill="#7bdff2"/>
+</svg>

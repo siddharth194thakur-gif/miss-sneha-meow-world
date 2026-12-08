@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-label="Adorable cat hugging a giant glowing pink heart">
+  <circle cx="120" cy="112" r="90" fill="#ffe3ef" opacity="0.8"/>
+  <!-- Ears -->
+  <path d="M74 78 L64 36 L102 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M77 70 L70 46 L94 61 Z" fill="#ffa3c7"/>
+  <path d="M166 78 L176 36 L138 60 Z" fill="#fff9fc" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M163 70 L170 46 L146 61 Z" fill="#ffa3c7"/>
+  <!-- Body behind heart -->
+  <ellipse cx="120" cy="150" rx="46" ry="38" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
+  <!-- Head -->
+  <ellipse cx="120" cy="88" rx="48" ry="38" fill="#fff9fc" stroke="#573549" stroke-width="3.2"/>
+  <!-- Happy eyes -->
+  <path d="M88 86 Q96 76 104 86" fill="none" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M136 86 Q144 76 152 86" fill="none" stroke="#573549" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse cx="84" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.85"/>
+  <ellipse cx="156" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.85"/>
+  <polygon points="117,93 123,93 120,97" fill="#ff5e95"/>
+  <path d="M108 100 Q114 108 120 99 Q126 108 132 100" fill="none" stroke="#573549" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Giant Heart being hugged -->
+  <path d="M120 184 C120 184 74 156 74 128 C74 112 88 102 102 106 C111 109 117 116 120 122 C123 116 129 109 138 106 C152 102 166 112 166 128 C166 156 120 184 120 184 Z" fill="#ff5e98" stroke="#573549" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M88 124 C88 117 94 113 100 115" fill="none" stroke="#ffb8d4" stroke-width="4" stroke-linecap="round"/>
+  <!-- Paws hugging the heart -->
+  <ellipse cx="78" cy="140" rx="14" ry="10" transform="rotate(-18 78 140)" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
+  <ellipse cx="162" cy="140" rx="14" ry="10" transform="rotate(18 162 140)" fill="#fff9fc" stroke="#573549" stroke-width="3"/>
+  <!-- Tiny floating hearts -->
+  <path d="M46 60 C46 54 54 54 54 60 C54 66 46 70 46 70 C46 70 38 66 38 60 C38 54 46 54 46 60 Z" fill="#ff74a8"/>
+  <path d="M196 56 C196 50 204 50 204 56 C204 62 196 66 196 66 C196 66 188 62 188 56 C188 50 196 50 196 56 Z" fill="#ff74a8"/>
+</svg>

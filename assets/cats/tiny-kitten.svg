@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Tiny kitten peeking out of a floral teacup">
+  <circle cx="110" cy="106" r="78" fill="#ffe0ed" opacity="0.7"/>
+  <!-- Tiny kitten ears & head inside cup -->
+  <path d="M76 80 L68 48 L96 64 Z" fill="#ffe6c7" stroke="#5c3a28" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M78 74 L73 55 L90 65 Z" fill="#ffa8c7"/>
+  <path d="M144 80 L152 48 L124 64 Z" fill="#ffe6c7" stroke="#5c3a28" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M142 74 L147 55 L130 65 Z" fill="#ffa8c7"/>
+  <ellipse cx="110" cy="90" rx="36" ry="30" fill="#ffe6c7" stroke="#5c3a28" stroke-width="3"/>
+  <!-- Oversized sparkly kitten eyes -->
+  <circle cx="94" cy="90" r="7.5" fill="#422a1e"/>
+  <circle cx="126" cy="90" r="7.5" fill="#422a1e"/>
+  <circle cx="91.5" cy="87.5" r="2.8" fill="#ffffff"/>
+  <circle cx="123.5" cy="87.5" r="2.8" fill="#ffffff"/>
+  <circle cx="96.5" cy="92.5" r="1.2" fill="#ffffff"/>
+  <circle cx="128.5" cy="92.5" r="1.2" fill="#ffffff"/>
+  <!-- Tiny blush & mew -->
+  <ellipse cx="83" cy="98" rx="5.5" ry="3" fill="#ff9ac0" opacity="0.85"/>
+  <ellipse cx="137" cy="98" rx="5.5" ry="3" fill="#ff9ac0" opacity="0.85"/>
+  <polygon points="108,96 112,96 110,99" fill="#ff6b9d"/>
+  <path d="M104 102 Q110 107 116 102" fill="none" stroke="#5c3a28" stroke-width="2" stroke-linecap="round"/>
+  <!-- Floral teacup -->
+  <path d="M158 118 C180 118 182 148 154 150" fill="none" stroke="#5c3a28" stroke-width="4" stroke-linecap="round"/>
+  <path d="M62 110 L158 110 C156 156 138 172 110 172 C82 172 64 156 62 110 Z" fill="#ffffff" stroke="#5c3a28" stroke-width="3"/>
+  <path d="M66 116 L154 116 L152 126 L68 126 Z" fill="#ffb8d4" opacity="0.65"/>
+  <!-- Saucer -->
+  <ellipse cx="110" cy="174" rx="64" ry="10" fill="#ffd6e7" stroke="#5c3a28" stroke-width="3"/>
+  <!-- Tiny flower on cup -->
+  <circle cx="110" cy="144" r="5" fill="#ffd166"/>
+  <circle cx="103" cy="144" r="4" fill="#ff85b3"/>
+  <circle cx="117" cy="144" r="4" fill="#ff85b3"/>
+  <circle cx="110" cy="137" r="4" fill="#ff85b3"/>
+  <circle cx="110" cy="151" r="4" fill="#ff85b3"/>
+  <!-- Tiny paws resting on teacup rim -->
+  <ellipse cx="86" cy="112" rx="9" ry="6" fill="#fff5ea" stroke="#5c3a28" stroke-width="2.5"/>
+  <ellipse cx="134" cy="112" rx="9" ry="6" fill="#fff5ea" stroke="#5c3a28" stroke-width="2.5"/>
+</svg>

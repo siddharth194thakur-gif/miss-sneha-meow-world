@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Lazy ginger loaf cat melted like a pancake">
+  <ellipse cx="110" cy="154" rx="88" ry="22" fill="#ffe6cc" opacity="0.9"/>
+  <!-- Melted puddle cat loaf -->
+  <path d="M32 146 C30 116 62 96 112 96 C164 96 190 118 188 144 C186 164 34 166 32 146 Z" fill="#ffc482" stroke="#5e3a1e" stroke-width="3"/>
+  <!-- Ginger stripes -->
+  <path d="M88 98 Q94 112 98 98" fill="none" stroke="#e5893e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M116 97 Q122 112 126 97" fill="none" stroke="#e5893e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M142 102 Q146 116 152 105" fill="none" stroke="#e5893e" stroke-width="4" stroke-linecap="round"/>
+  <!-- Flat tail flopped out -->
+  <path d="M186 138 C204 138 208 156 184 156" fill="#ffc482" stroke="#5e3a1e" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny ears on flat head -->
+  <path d="M44 108 L40 84 L64 98 Z" fill="#ffc482" stroke="#5e3a1e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 96 L94 74 L106 96 Z" fill="#ffc482" stroke="#5e3a1e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Squished lazy face -->
+  <ellipse cx="70" cy="126" rx="28" ry="18" fill="#fff4e6"/>
+  <line x1="52" y1="120" x2="62" y2="120" stroke="#5e3a1e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="120" x2="88" y2="120" stroke="#5e3a1e" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="68,124 72,124 70,127" fill="#ff7d9e"/>
+  <path d="M64 131 Q70 135 76 131" fill="none" stroke="#5e3a1e" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Little flopped paw -->
+  <ellipse cx="44" cy="152" rx="12" ry="7" fill="#fff4e6" stroke="#5e3a1e" stroke-width="2.5"/>
+  <ellipse cx="102" cy="158" rx="12" ry="6" fill="#fff4e6" stroke="#5e3a1e" stroke-width="2.5"/>
+  <!-- Lazy bubble -->
+  <circle cx="48" cy="70" r="10" fill="#ffffff" stroke="#a67c52" stroke-width="2" opacity="0.9"/>
+  <circle cx="56" cy="84" r="4" fill="#ffffff" stroke="#a67c52" stroke-width="1.5"/>
+</svg>

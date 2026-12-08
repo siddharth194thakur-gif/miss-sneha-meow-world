@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Dramatic fluffy white cat in a royal cape looking shocked">
+  <circle cx="110" cy="108" r="80" fill="#f3dcff" opacity="0.8"/>
+  <!-- Dramatic cape billowing -->
+  <path d="M64 114 L38 174 L182 174 L156 114 Z" fill="#9b5de5" stroke="#3b2657" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M74 116 L54 172 L166 172 L146 116 Z" fill="#b788f5"/>
+  <!-- Fluffy white body -->
+  <ellipse cx="110" cy="146" rx="34" ry="30" fill="#ffffff" stroke="#3b2657" stroke-width="3"/>
+  <!-- Gold cape clasp -->
+  <circle cx="110" cy="120" r="7" fill="#ffd166" stroke="#3b2657" stroke-width="2.4"/>
+  <!-- Ears -->
+  <path d="M68 78 L58 38 L94 60 Z" fill="#ffffff" stroke="#3b2657" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 71 L64 48 L87 60 Z" fill="#ffb3d9"/>
+  <path d="M152 78 L162 38 L126 60 Z" fill="#ffffff" stroke="#3b2657" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 71 L156 48 L133 60 Z" fill="#ffb3d9"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="36" fill="#ffffff" stroke="#3b2657" stroke-width="3"/>
+  <!-- Tiny crown -->
+  <path d="M92 52 L96 34 L105 44 L110 30 L115 44 L124 34 L128 52 Z" fill="#ffd166" stroke="#3b2657" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Dramatic wide sparkly anime eyes -->
+  <ellipse cx="88" cy="86" rx="10" ry="11" fill="#ffffff" stroke="#3b2657" stroke-width="2.8"/>
+  <circle cx="88" cy="86" r="6" fill="#3b2657"/>
+  <circle cx="85" cy="83" r="2.4" fill="#ffffff"/>
+  <circle cx="91" cy="89" r="1.4" fill="#ffffff"/>
+  <ellipse cx="132" cy="86" rx="10" ry="11" fill="#ffffff" stroke="#3b2657" stroke-width="2.8"/>
+  <circle cx="132" cy="86" r="6" fill="#3b2657"/>
+  <circle cx="129" cy="83" r="2.4" fill="#ffffff"/>
+  <circle cx="135" cy="89" r="1.4" fill="#ffffff"/>
+  <!-- Dramatic O gasp mouth -->
+  <polygon points="107,96 113,96 110,100" fill="#ff76a8"/>
+  <ellipse cx="110" cy="108" rx="5.5" ry="7" fill="#ff749e" stroke="#3b2657" stroke-width="2.2"/>
+  <!-- Dramatic paws clasped -->
+  <ellipse cx="96" cy="144" rx="10" ry="7" fill="#ffffff" stroke="#3b2657" stroke-width="2.5"/>
+  <ellipse cx="124" cy="144" rx="10" ry="7" fill="#ffffff" stroke="#3b2657" stroke-width="2.5"/>
+  <!-- Exclamation sparkles -->
+  <text x="166" y="64" font-family="sans-serif" font-weight="900" font-size="24" fill="#ff5e95">!</text>
+  <text x="176" y="72" font-family="sans-serif" font-weight="900" font-size="18" fill="#9b5de5">!</text>
+</svg>

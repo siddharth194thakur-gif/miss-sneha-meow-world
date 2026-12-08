@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Silly spotted cat sticking its tongue out in a blep">
+  <circle cx="110" cy="108" r="80" fill="#d9f7ed" opacity="0.8"/>
+  <!-- Body -->
+  <ellipse cx="110" cy="144" rx="40" ry="34" fill="#ffffff" stroke="#374151" stroke-width="3"/>
+  <circle cx="130" cy="146" r="13" fill="#73b8ff" opacity="0.75"/>
+  <!-- Upright ear + floppy ear -->
+  <path d="M68 78 L58 38 L94 60 Z" fill="#ffffff" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 71 L64 48 L87 60 Z" fill="#ff9ec4"/>
+  <path d="M144 66 C168 58 176 74 162 88 C154 96 144 86 144 66 Z" fill="#73b8ff" stroke="#374151" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Head slightly tilted -->
+  <ellipse cx="110" cy="88" rx="44" ry="36" fill="#ffffff" stroke="#374151" stroke-width="3"/>
+  <path d="M120 53 C140 55 152 68 148 84 C132 82 122 68 120 53 Z" fill="#73b8ff" opacity="0.85"/>
+  <!-- One wide eye + one wink -->
+  <circle cx="88" cy="86" r="9" fill="#374151"/>
+  <circle cx="85" cy="83" r="3" fill="#ffffff"/>
+  <path d="M122 86 Q131 78 140 86" fill="none" stroke="#374151" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Goofy blep tongue -->
+  <polygon points="107,95 113,95 110,99" fill="#ff6b9d"/>
+  <path d="M100 101 Q110 106 120 101" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M103 103 L103 116 C103 124 117 124 117 116 L117 103 Z" fill="#ff749e" stroke="#374151" stroke-width="2.2"/>
+  <line x1="110" y1="104" x2="110" y2="115" stroke="#d94874" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Little paws waving -->
+  <ellipse cx="78" cy="142" rx="11" ry="8" transform="rotate(-24 78 142)" fill="#ffffff" stroke="#374151" stroke-width="2.8"/>
+  <ellipse cx="142" cy="142" rx="11" ry="8" transform="rotate(24 142 142)" fill="#ffffff" stroke="#374151" stroke-width="2.8"/>
+  <!-- Sparkle stars -->
+  <path d="M40 94 L43 86 L46 94 L54 97 L46 100 L43 108 L40 100 L32 97 Z" fill="#ffd166"/>
+  <circle cx="176" cy="122" r="4" fill="#ff8fb8"/>
+</svg>

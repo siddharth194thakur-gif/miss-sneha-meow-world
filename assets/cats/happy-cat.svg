@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="img" aria-label="Happy pink and cream cat surrounded by hearts">
+  <circle cx="110" cy="108" r="80" fill="#ffd9ec" opacity="0.75"/>
+  <!-- Floating hearts -->
+  <path d="M40 64 C40 56 50 56 50 64 C50 72 40 78 40 78 C40 78 30 72 30 64 C30 56 40 56 40 64 Z" fill="#ff6ca3"/>
+  <path d="M178 56 C178 48 188 48 188 56 C188 64 178 70 178 70 C178 70 168 64 168 56 C168 48 178 48 178 56 Z" fill="#ff8fb8"/>
+  <!-- Happy wagging tail -->
+  <path d="M148 154 C178 144 186 110 166 100" fill="none" stroke="#fff7fb" stroke-width="14" stroke-linecap="round"/>
+  <path d="M148 154 C178 144 186 110 166 100" fill="none" stroke="#5a3548" stroke-width="3" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="110" cy="142" rx="40" ry="34" fill="#fff7fb" stroke="#5a3548" stroke-width="3"/>
+  <!-- Cute pink collar & bell -->
+  <path d="M84 118 Q110 128 136 118" fill="none" stroke="#ff6ca3" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="110" cy="127" r="6" fill="#ffd166" stroke="#5a3548" stroke-width="2"/>
+  <!-- Ears -->
+  <path d="M68 78 L58 38 L94 60 Z" fill="#fff7fb" stroke="#5a3548" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 71 L64 48 L87 60 Z" fill="#ffa3c7"/>
+  <path d="M152 78 L162 38 L126 60 Z" fill="#fff7fb" stroke="#5a3548" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 71 L156 48 L133 60 Z" fill="#ffa3c7"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="36" fill="#fff7fb" stroke="#5a3548" stroke-width="3"/>
+  <!-- Happy ^ ^ eyes -->
+  <path d="M81 86 Q89 75 97 86" fill="none" stroke="#5a3548" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M123 86 Q131 75 139 86" fill="none" stroke="#5a3548" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Blush -->
+  <ellipse cx="76" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.85"/>
+  <ellipse cx="144" cy="96" rx="7" ry="4" fill="#ff9cc2" opacity="0.85"/>
+  <!-- Big happy :3 smile -->
+  <polygon points="107,93 113,93 110,97" fill="#ff5e95"/>
+  <path d="M98 100 Q104 108 110 99 Q116 108 122 100" fill="none" stroke="#5a3548" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Paws -->
+  <ellipse cx="86" cy="156" rx="12" ry="9" fill="#fff7fb" stroke="#5a3548" stroke-width="2.8"/>
+  <ellipse cx="134" cy="156" rx="12" ry="9" fill="#fff7fb" stroke="#5a3548" stroke-width="2.8"/>
+</svg>
