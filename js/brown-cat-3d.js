@@ -153,23 +153,47 @@ export const ZONE_REACTIONS = {
   }
 };
 
-/* -------------------- Natural Cat Audio Engine (No Autoplay) -------------------- */
+/* -------------------- Real Cat Audio Engine (No Autoplay) --------------------
+   Real cat audio sources from Wikimedia Commons:
+   - meow-sweet.wav: Meow of a Siamese cat - freemaster2.wav (CC0)
+   - meow-playful.wav: Meow.ogg (CC BY-SA 3.0)
+   - meow-pleading.wav: Felis silvestris catus.ogg (CC BY-SA 2.5)
+   - cat-purr.wav: Whiskers' purr.ogg (Public Domain)
+   -------------------------------------------------------------------------- */
+const REAL_CAT_CLIPS = {
+  sweet: "assets/audio/meow-sweet.wav",
+  playful: "assets/audio/meow-playful.wav",
+  pleading: "assets/audio/meow-pleading.wav",
+  purr: "assets/audio/cat-purr.wav"
+};
+
 class CatAudioEngine {
   constructor() {
     this.muted = false;
     this.ctx = null;
     this.noiseBuffer = null;
     this.activePurrStop = null;
+    this.buffers = new Map();
+    this.rawBytes = new Map();
+    this.preloadPromise = null;
+    this.activeStops = new Set();
+    this.meowIdx = 0;
   }
 
   isMuted() {
     return this.muted;
   }
 
+  stopAllActive() {
+    if (this.activePurrStop) this.activePurrStop();
+    this.activeStops.forEach((fn) => fn());
+    this.activeStops.clear();
+  }
+
   setMuted(flag) {
     this.muted = Boolean(flag);
-    if (this.muted && this.activePurrStop) {
-      this.activePurrStop();
+    if (this.muted) {
+      this.stopAllActive();
     }
     document.querySelectorAll("[data-cat-mute-btn]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(this.muted));
@@ -186,10 +210,20 @@ class CatAudioEngine {
   }
 
   preloadClips() {
-    // Lightweight zero-autoplay audio buffer preparation on first user interaction
-    if (!this.muted) {
-      this.ensureCtx();
-    }
+    if (this.preloadPromise) return this.preloadPromise;
+    this.preloadPromise = Promise.all(
+      Object.entries(REAL_CAT_CLIPS).map(async ([key, url]) => {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const arr = await res.arrayBuffer();
+          this.rawBytes.set(key, arr);
+        } catch {
+          // Ignore network errors cleanly; fallback synthesis remains available
+        }
+      })
+    );
+    return this.preloadPromise;
   }
 
   ensureCtx() {
@@ -215,6 +249,91 @@ class CatAudioEngine {
     return this.ctx;
   }
 
+  async getDecodedBuffer(key) {
+    if (this.buffers.has(key)) return this.buffers.get(key);
+    const ctx = this.ensureCtx();
+    if (!ctx) return null;
+    try {
+      let arr = this.rawBytes.get(key);
+      if (!arr) {
+        const url = REAL_CAT_CLIPS[key];
+        if (!url) return null;
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        arr = await res.arrayBuffer();
+        this.rawBytes.set(key, arr);
+      }
+      // Clone because decodeAudioData detaches the passed ArrayBuffer
+      const decoded = await ctx.decodeAudioData(arr.slice(0));
+      this.buffers.set(key, decoded);
+      return decoded;
+    } catch {
+      return null;
+    }
+  }
+
+  async playRealClip(key, { rate = 1.0, volume = 0.85, maxDuration = 2.4 } = {}) {
+    if (this.muted) return false;
+    const ctx = this.ensureCtx();
+
+    if (ctx) {
+      const buf = await this.getDecodedBuffer(key);
+      if (buf && !this.muted) {
+        try {
+          const src = ctx.createBufferSource();
+          const gain = ctx.createGain();
+          src.buffer = buf;
+          src.playbackRate.value = rate;
+
+          const playLen = Math.min(buf.duration / Math.max(0.5, rate), maxDuration);
+          const now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+          gain.gain.setValueAtTime(volume, Math.max(now + 0.035, now + playLen - 0.1));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + playLen);
+
+          src.connect(gain);
+          gain.connect(ctx.destination);
+
+          const stopFn = () => {
+            try {
+              src.stop();
+            } catch {
+              // Already stopped
+            }
+            this.activeStops.delete(stopFn);
+          };
+          this.activeStops.add(stopFn);
+          src.onended = () => this.activeStops.delete(stopFn);
+
+          src.start(now);
+          src.stop(now + playLen + 0.02);
+          return true;
+        } catch {
+          // Fall through to HTMLAudioElement
+        }
+      }
+    }
+
+    try {
+      const url = REAL_CAT_CLIPS[key];
+      if (!url || this.muted) return false;
+      const el = new Audio(url);
+      el.volume = Math.min(1, Math.max(0, volume));
+      el.playbackRate = rate;
+      const stopEl = () => {
+        el.pause();
+        this.activeStops.delete(stopEl);
+      };
+      this.activeStops.add(stopEl);
+      el.addEventListener("ended", () => this.activeStops.delete(stopEl), { once: true });
+      await el.play();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   playFormantMeow({ fStart = 440, fPeak = 760, fEnd = 370, dur = 0.44, gainPeak = 0.13 } = {}) {
     const ctx = this.ensureCtx();
     if (!ctx) return;
@@ -225,7 +344,6 @@ class CatAudioEngine {
     const vib = ctx.createOscillator();
     const vibGain = ctx.createGain();
 
-    // Dual vocal-tract formants ("m-ee-aa-ow")
     const formant1 = ctx.createBiquadFilter();
     const formant2 = ctx.createBiquadFilter();
     const amp1 = ctx.createGain();
@@ -277,7 +395,6 @@ class CatAudioEngine {
     amp1.connect(master);
     amp2.connect(master);
 
-    // Subtle breathy air onset
     if (this.noiseBuffer) {
       const breath = ctx.createBufferSource();
       breath.buffer = this.noiseBuffer;
@@ -306,16 +423,23 @@ class CatAudioEngine {
     vib.stop(now + dur + 0.03);
   }
 
-  playMeowByPitch(pitch = 560) {
+  async playMeowByPitch(pitch = 580) {
     if (this.muted) return;
-    const base = THREE.MathUtils.clamp(Number(pitch) || 560, 360, 920);
-    this.playFormantMeow({
-      fStart: base * 0.78,
-      fPeak: base * 1.32,
-      fEnd: base * 0.66,
-      dur: 0.34,
-      gainPeak: 0.11
-    });
+    const keys = ["sweet", "playful", "pleading"];
+    const key = keys[this.meowIdx % keys.length];
+    this.meowIdx += 1;
+    const rate = THREE.MathUtils.clamp((Number(pitch) || 580) / 600, 0.88, 1.18);
+    const ok = await this.playRealClip(key, { rate, volume: 0.76, maxDuration: 1.5 });
+    if (!ok) {
+      const base = THREE.MathUtils.clamp(Number(pitch) || 560, 360, 920);
+      this.playFormantMeow({
+        fStart: base * 0.78,
+        fPeak: base * 1.32,
+        fEnd: base * 0.66,
+        dur: 0.34,
+        gainPeak: 0.11
+      });
+    }
   }
 
   playPurr(duration = 1.55) {
@@ -336,7 +460,6 @@ class CatAudioEngine {
     sub.type = "triangle";
     sub.frequency.setValueAtTime(51, now);
 
-    // Gentle inhale/exhale purr pulse
     lfo.type = "sine";
     lfo.frequency.setValueAtTime(1.65, now);
     lfoGain.gain.value = 0.048;
@@ -378,38 +501,50 @@ class CatAudioEngine {
     lfo.stop(now + duration + 0.04);
   }
 
-  playReaction(type = "meow") {
+  async playReaction(type = "meow") {
     if (this.muted) return;
     if (type === "purr") {
-      this.playPurr(1.6);
-      window.setTimeout(() => {
+      const ok = await this.playRealClip("purr", { rate: 1.0, volume: 0.92, maxDuration: 2.0 });
+      window.setTimeout(async () => {
         if (!this.muted) {
-          this.playFormantMeow({ fStart: 470, fPeak: 660, fEnd: 460, dur: 0.25, gainPeak: 0.085 });
+          await this.playRealClip("sweet", { rate: 1.04, volume: 0.48, maxDuration: 1.15 });
         }
-      }, 90);
+      }, 240);
+      if (!ok) this.playPurr(1.6);
       return;
     }
     if (type === "boop") {
-      this.playFormantMeow({ fStart: 560, fPeak: 940, fEnd: 510, dur: 0.19, gainPeak: 0.13 });
+      const ok = await this.playRealClip("playful", { rate: 1.14, volume: 0.84, maxDuration: 0.9 });
+      if (!ok) this.playFormantMeow({ fStart: 560, fPeak: 940, fEnd: 510, dur: 0.19, gainPeak: 0.13 });
       return;
     }
     if (type === "trill") {
-      this.playFormantMeow({ fStart: 450, fPeak: 820, fEnd: 650, dur: 0.26, gainPeak: 0.115 });
-      window.setTimeout(() => {
-        if (!this.muted) this.playPurr(0.95);
-      }, 170);
+      const ok = await this.playRealClip("pleading", { rate: 1.06, volume: 0.82, maxDuration: 1.45 });
+      if (!ok) {
+        this.playFormantMeow({ fStart: 450, fPeak: 820, fEnd: 650, dur: 0.26, gainPeak: 0.115 });
+        window.setTimeout(() => {
+          if (!this.muted) this.playPurr(0.95);
+        }, 170);
+      }
       return;
     }
     if (type === "giggle") {
-      this.playFormantMeow({ fStart: 520, fPeak: 880, fEnd: 600, dur: 0.17, gainPeak: 0.11 });
-      window.setTimeout(() => {
-        if (!this.muted) {
-          this.playFormantMeow({ fStart: 580, fPeak: 950, fEnd: 520, dur: 0.21, gainPeak: 0.115 });
-        }
-      }, 160);
+      const ok = await this.playRealClip("sweet", { rate: 1.15, volume: 0.84, maxDuration: 1.15 });
+      if (!ok) {
+        this.playFormantMeow({ fStart: 520, fPeak: 880, fEnd: 600, dur: 0.17, gainPeak: 0.11 });
+        window.setTimeout(() => {
+          if (!this.muted) {
+            this.playFormantMeow({ fStart: 580, fPeak: 950, fEnd: 520, dur: 0.21, gainPeak: 0.115 });
+          }
+        }, 160);
+      }
       return;
     }
-    this.playFormantMeow();
+    const keys = ["sweet", "playful", "pleading"];
+    const key = keys[this.meowIdx % keys.length];
+    this.meowIdx += 1;
+    const ok = await this.playRealClip(key, { rate: 1.0, volume: 0.82, maxDuration: 1.5 });
+    if (!ok) this.playFormantMeow();
   }
 }
 
