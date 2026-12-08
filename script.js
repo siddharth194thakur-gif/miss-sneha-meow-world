@@ -22,7 +22,6 @@ const BIRTHDAY_CONFIG = {
       tease: "This song is specially selected for you, Miss Sneha!"
     }
   },
-  pinkfongEmbedUrl: "https://www.youtube-nocookie.com/embed/HYX6H0zRmbc",
 
   secretNoteTemplate: `Hey [FRIEND NAME]!
 
@@ -836,25 +835,6 @@ Siddharth ❤️🐱`,
         const val = Number(volSlider.value);
         musicController.setVolume(val / 100);
         if (volLabel) volLabel.textContent = `${val}%`;
-      });
-    }
-
-    const ytBtn = document.getElementById("toggle-yt-btn");
-    const ytWrap = document.getElementById("yt-embed-wrap");
-    const ytFrame = document.getElementById("yt-kitty-frame");
-    if (ytBtn && ytWrap && ytFrame) {
-      ytBtn.addEventListener("click", () => {
-        const isOpen = !ytWrap.hidden;
-        if (isOpen) {
-          ytWrap.hidden = true;
-          ytBtn.setAttribute("aria-expanded", "false");
-          ytFrame.removeAttribute("src");
-        } else {
-          musicController.pause();
-          ytFrame.src = BIRTHDAY_CONFIG.pinkfongEmbedUrl;
-          ytWrap.hidden = false;
-          ytBtn.setAttribute("aria-expanded", "true");
-        }
       });
     }
   }
