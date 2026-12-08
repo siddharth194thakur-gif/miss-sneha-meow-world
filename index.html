@@ -52,12 +52,12 @@
           <span>Home</span>
         </button>
 
-        <button type="button" id="global-music-btn" class="pill-btn" aria-pressed="false">
+        <button type="button" id="global-music-btn" class="pill-btn">
           <span aria-hidden="true">🎵</span>
           <span class="music-btn-label">Meow Song</span>
         </button>
 
-        <button type="button" id="quick-theme-btn" class="pill-btn">
+        <button type="button" id="quick-theme-btn" class="pill-btn" aria-expanded="false" aria-controls="quick-theme-bar">
           <span aria-hidden="true">🎨</span>
           <span>Themes</span>
         </button>
@@ -319,6 +319,28 @@
                 <span class="portal-cta">Open Encyclopedia 📖</span>
               </button>
             </li>
+
+            <li class="portal-item p-reasons-msg">
+              <button type="button" class="portal-card" data-open-world="reasons-message">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Special • 50 Chat Notes</span>
+                <span class="portal-emoji" aria-hidden="true">💬❤️</span>
+                <h2 class="portal-title">50 Reasons Why I Always Message First, Sneha ❤️</h2>
+                <p class="portal-desc">A playful little chat deck explaining why I never wait to say hello first!</p>
+                <span class="portal-cta">Read 50 Reasons 💬</span>
+              </button>
+            </li>
+
+            <li class="portal-item p-reasons-gorg">
+              <button type="button" class="portal-card" data-open-world="reasons-gorgeous">
+                <span class="portal-ears" aria-hidden="true"></span>
+                <span class="portal-badge">Special • 50 Compliments</span>
+                <span class="portal-emoji" aria-hidden="true">✨🌸</span>
+                <h2 class="portal-title">50 Reasons Why You Look So Gorgeous to Me ✨</h2>
+                <p class="portal-desc">50 warm, genuine compliments celebrating your smile, style, and effortless charm!</p>
+                <span class="portal-cta">Open Compliments ✨</span>
+              </button>
+            </li>
           </ul>
         </nav>
       </div>
@@ -344,6 +366,8 @@
             <button type="button" role="tab" class="world-tab" data-world-tab="themes" aria-selected="false">🎨 Themes</button>
             <button type="button" role="tab" class="world-tab" data-world-tab="letter" aria-selected="false">💌 Letter</button>
             <button type="button" role="tab" class="world-tab" data-world-tab="purrpedia" aria-selected="false">📖 Purrpedia</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="reasons-message" aria-selected="false">💬 50 Msg Reasons</button>
+            <button type="button" role="tab" class="world-tab" data-world-tab="reasons-gorgeous" aria-selected="false">✨ 50 Gorgeous</button>
           </div>
         </div>
 
@@ -403,12 +427,12 @@
               </div>
             </div>
 
-            <div id="birthday-yt-stage" class="birthday-yt-stage">
+            <div id="birthday-yt-stage" class="birthday-yt-stage" hidden>
               <div class="birthday-yt-frame-wrap">
                 <div id="birthday-yt-player"></div>
               </div>
               <p class="birthday-yt-credit">
-                “This song is specially selected for you, Miss Sneha!” • <strong>MONTAGEM MIAU</strong> (Lenar) • Official YouTube Embed • Made with friendship and lots of meows — Siddharth ❤️
+                “This song is specially selected for you, Miss Sneha!” • Made with friendship and lots of meows — Siddharth ❤️
               </p>
             </div>
 
@@ -745,6 +769,141 @@
             </div>
           </div>
         </article>
+
+        <!-- ===== PANEL 11: 50 REASONS WHY I ALWAYS MESSAGE FIRST, SNEHA ===== -->
+        <article id="panel-reasons-message" class="world-panel reasons-msg-panel" data-world-panel="reasons-message" hidden>
+          <div class="reasons-shell reasons-msg-shell">
+            <div class="reasons-float-deco" aria-hidden="true">
+              <span>💬</span><span>💗</span><span>🐾</span><span>💭</span>
+            </div>
+
+            <div class="panel-head">
+              <p class="panel-kicker">💬 Friendly Chat Notes</p>
+              <h2 class="panel-heading">50 Reasons Why I Always Message First, Sneha ❤️</h2>
+              <p class="panel-sub">No ego, no scorekeeping — just 50 honest, playful reasons why starting a chat with you is always worth it.</p>
+            </div>
+
+            <div class="reasons-progress-wrap">
+              <div class="reasons-progress-top">
+                <span id="msg-reason-progress-text" class="reasons-counter-pill">01/50</span>
+                <span id="msg-reason-read-count" class="reasons-read-pill">01/50 read</span>
+              </div>
+              <div
+                id="msg-reason-progress-bar"
+                class="reasons-progress-track"
+                role="progressbar"
+                aria-label="Message first reasons progress"
+                aria-valuemin="1"
+                aria-valuemax="50"
+                aria-valuenow="1"
+              >
+                <div id="msg-reason-progress-fill" class="reasons-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="chat-stage-window">
+              <div class="chat-stage-topbar" aria-hidden="true">
+                <span class="chat-avatar-dot">🐱</span>
+                <div class="chat-contact-meta">
+                  <strong>Siddharth → Sneha</strong>
+                  <span>Always happy to text first</span>
+                </div>
+                <span class="chat-online-pill">● Online</span>
+              </div>
+
+              <div id="msg-reason-card" class="reason-card chat-bubble-card" aria-live="polite">
+                <span id="msg-reason-num" class="reason-badge">Reason 01 / 50</span>
+                <p id="msg-reason-text" class="reason-quote"></p>
+                <span id="msg-reason-meta" class="reason-meta-tag"></span>
+              </div>
+            </div>
+
+            <div class="reasons-controls">
+              <button type="button" id="msg-reason-prev-btn" class="cta-btn secondary-cta">← Previous</button>
+              <button type="button" id="msg-reason-surprise-btn" class="cta-btn secondary-cta">Surprise Me 🎲</button>
+              <button type="button" id="msg-reason-next-btn" class="cta-btn primary-cta">Next →</button>
+            </div>
+
+            <div class="reasons-all-toggle">
+              <button
+                type="button"
+                id="msg-reason-view-all-btn"
+                class="pill-btn"
+                aria-expanded="false"
+                aria-controls="msg-reason-all-grid"
+              >View All 50 Reasons 📋</button>
+            </div>
+
+            <div id="msg-reason-complete-msg" class="reasons-complete-banner" role="status" hidden>
+              🎉 You read all 50 reasons, Sneha! Moral of the story: I'll happily text first again tomorrow too! 💬❤️
+            </div>
+
+            <div id="msg-reason-all-grid" class="reasons-all-grid" hidden></div>
+          </div>
+        </article>
+
+        <!-- ===== PANEL 12: 50 REASONS WHY YOU LOOK SO GORGEOUS TO ME ===== -->
+        <article id="panel-reasons-gorgeous" class="world-panel reasons-gorg-panel" data-world-panel="reasons-gorgeous" hidden>
+          <div class="reasons-shell reasons-gorg-shell">
+            <div class="reasons-float-deco" aria-hidden="true">
+              <span>✨</span><span>🌸</span><span>💫</span><span>🌷</span>
+            </div>
+
+            <div class="panel-head">
+              <p class="panel-kicker">✨ Warm Compliments Collection</p>
+              <h2 class="panel-heading">50 Reasons Why You Look So Gorgeous to Me ✨</h2>
+              <p class="panel-sub">Celebrating your natural smile, effortless style, confidence, and the warm energy you carry everywhere.</p>
+            </div>
+
+            <div class="reasons-progress-wrap">
+              <div class="reasons-progress-top">
+                <span id="gorg-reason-progress-text" class="reasons-counter-pill">01/50</span>
+                <span id="gorg-reason-read-count" class="reasons-read-pill">01/50 read</span>
+              </div>
+              <div
+                id="gorg-reason-progress-bar"
+                class="reasons-progress-track"
+                role="progressbar"
+                aria-label="Gorgeous compliments progress"
+                aria-valuemin="1"
+                aria-valuemax="50"
+                aria-valuenow="1"
+              >
+                <div id="gorg-reason-progress-fill" class="reasons-progress-fill"></div>
+              </div>
+            </div>
+
+            <div id="gorg-reason-card" class="reason-card gorgeous-compliment-card" aria-live="polite">
+              <span class="gorg-corner-sparkle tl" aria-hidden="true">✦</span>
+              <span class="gorg-corner-sparkle br" aria-hidden="true">✦</span>
+              <span id="gorg-reason-num" class="reason-badge">Compliment 01 / 50</span>
+              <p id="gorg-reason-text" class="reason-quote gorgeous-quote"></p>
+              <span id="gorg-reason-meta" class="reason-meta-tag"></span>
+            </div>
+
+            <div class="reasons-controls">
+              <button type="button" id="gorg-reason-prev-btn" class="cta-btn secondary-cta">← Previous</button>
+              <button type="button" id="gorg-reason-surprise-btn" class="cta-btn secondary-cta">Surprise Me ✨</button>
+              <button type="button" id="gorg-reason-next-btn" class="cta-btn primary-cta">Next →</button>
+            </div>
+
+            <div class="reasons-all-toggle">
+              <button
+                type="button"
+                id="gorg-reason-view-all-btn"
+                class="pill-btn"
+                aria-expanded="false"
+                aria-controls="gorg-reason-all-grid"
+              >View All 50 Reasons ✨</button>
+            </div>
+
+            <div id="gorg-reason-complete-msg" class="reasons-complete-banner gorgeous-complete" role="status" hidden>
+              ✨ You've read all 50 compliments, Sneha! Keep smiling and shining effortlessly just the way you are. 🌸💛
+            </div>
+
+            <div id="gorg-reason-all-grid" class="reasons-all-grid gorgeous-all-grid" hidden></div>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -802,6 +961,7 @@
           <button type="button" class="filter-chip" data-filter="india" aria-pressed="false">Indian Wild Cats</button>
           <button type="button" class="filter-chip" data-filter="long" aria-pressed="false">Long-haired</button>
           <button type="button" class="filter-chip" data-filter="short" aria-pressed="false">Short-haired</button>
+          <button type="button" class="filter-chip" data-filter="curly" aria-pressed="false">Curly-coated</button>
           <button type="button" class="filter-chip" data-filter="hairless" aria-pressed="false">Hairless</button>
           <button type="button" class="filter-chip" data-filter="large" aria-pressed="false">Large Cats</button>
           <button type="button" class="filter-chip" data-filter="small-wild" aria-pressed="false">Small Wild Cats</button>
@@ -882,6 +1042,7 @@
   <script src="js/purrpedia-wild.js"></script>
   <script src="js/purrpedia-india.js"></script>
   <script src="js/purrpedia-reader.js"></script>
+  <script src="js/sneha-reasons.js"></script>
   <script type="module" src="js/brown-cat-3d.js"></script>
   <script src="script.js"></script>
 </body>

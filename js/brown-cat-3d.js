@@ -154,15 +154,12 @@ export const ZONE_REACTIONS = {
 };
 
 /* -------------------- Real Cat Audio Engine (No Autoplay) --------------------
-   Real cat audio sources from Wikimedia Commons:
-   - meow-sweet.wav: Meow of a Siamese cat - freemaster2.wav (CC0)
-   - meow-playful.wav: Meow.ogg (CC BY-SA 3.0)
-   - meow-pleading.wav: Felis silvestris catus.ogg (CC BY-SA 2.5)
-   - cat-purr.wav: Whiskers' purr.ogg (Public Domain)
+   Uses the user's uploaded cat voice clips (cat-voice-1.wav, cat-voice-2.wav)
+   alongside real purr/meow recordings (cat-purr.wav, meow-pleading.wav).
    -------------------------------------------------------------------------- */
 const REAL_CAT_CLIPS = {
-  sweet: "assets/audio/meow-sweet.wav",
-  playful: "assets/audio/meow-playful.wav",
+  sweet: "assets/audio/cat-voice-1.wav",
+  playful: "assets/audio/cat-voice-2.wav",
   pleading: "assets/audio/meow-pleading.wav",
   purr: "assets/audio/cat-purr.wav"
 };
@@ -871,6 +868,18 @@ export class BrownCatStage {
     this.fallbackActive = false;
     this.rafId = null;
     this.clock = new THREE.Clock();
+    this.elapsedTime = 0;
+
+    this.onReducedMotionChange = () => {
+      if (this.reducedMotionQuery.matches) {
+        this.stopLoop();
+        this.updateAnimation(0);
+        this.renderSingleFrame();
+      } else if (this.active) {
+        this.startLoop();
+      }
+    };
+    this.reducedMotionQuery.addEventListener("change", this.onReducedMotionChange);
 
     // Pointer tracking (subtle gaze + click hit detection)
     this.raycaster = new THREE.Raycaster();
@@ -1138,7 +1147,21 @@ export class BrownCatStage {
           const detected = inferZoneFromObject(hits[0].object);
           hitZone = detected;
           if (detected === "paw") {
-            const sideHint = hits[0].point.x < 0 ? "L" : "R";
+            let sideHint = null;
+            let cur = hits[0].object;
+            while (cur) {
+              const nm = cur.name || "";
+              if (/(?:ArmPivot|UpperArm|Paw|Leg|Thigh|Foot|Toe)L/i.test(nm)) {
+                sideHint = "L";
+                break;
+              }
+              if (/(?:ArmPivot|UpperArm|Paw|Leg|Thigh|Foot|Toe)R/i.test(nm)) {
+                sideHint = "R";
+                break;
+              }
+              cur = cur.parent;
+            }
+            if (!sideHint) sideHint = hits[0].point.x < 0 ? "L" : "R";
             this.triggerReaction("paw", { pawSide: sideHint });
             return;
           }
@@ -1211,7 +1234,7 @@ export class BrownCatStage {
     this.reactionState = {
       zone,
       type: info.mood,
-      startedAt: this.clock.getElapsedTime(),
+      startedAt: this.elapsedTime,
       duration: zone === "head" || zone === "belly" ? 1.85 : 1.5,
       pawSide: extra.pawSide || (Math.random() > 0.5 ? "L" : "R")
     };
@@ -1229,20 +1252,27 @@ export class BrownCatStage {
     }
 
     if (this.reducedMotionQuery.matches) {
-      this.updateAnimation();
+      this.updateAnimation(0);
       this.renderSingleFrame();
     }
   }
 
   startLoop() {
     if (this.rafId || this.destroyed || this.fallbackActive) return;
-    this.clock.start();
+    if (this.reducedMotionQuery.matches) {
+      this.updateAnimation(0);
+      this.renderSingleFrame();
+      return;
+    }
+    this.clock.getDelta();
     const tick = () => {
-      if (!this.active || this.destroyed) {
+      if (!this.active || this.destroyed || this.reducedMotionQuery.matches) {
         this.rafId = null;
         return;
       }
-      this.updateAnimation();
+      const dt = Math.min(0.05, Math.max(0.001, this.clock.getDelta()));
+      this.elapsedTime += dt;
+      this.updateAnimation(dt);
       this.renderer.render(this.scene, this.camera);
       this.rafId = window.requestAnimationFrame(tick);
     };
@@ -1262,11 +1292,11 @@ export class BrownCatStage {
     }
   }
 
-  updateAnimation() {
+  updateAnimation(dt = 1 / 60) {
     const p = this.parts;
     if (!p.head || !p.bodyRig) return;
 
-    const t = this.clock.getElapsedTime();
+    const t = this.elapsedTime;
     const reduced = this.reducedMotionQuery.matches;
 
     // Reset reaction once complete
@@ -1283,14 +1313,14 @@ export class BrownCatStage {
       }
     }
 
-    // ---- 1. Natural Blinking ----
+    // ---- 1. Natural Blinking (frame-rate independent) ----
     let blinkClose = 0;
     if (!reduced) {
       if (t >= this.nextBlinkAt && this.blinkProgress < 0) {
         this.blinkProgress = 0;
       }
       if (this.blinkProgress >= 0) {
-        this.blinkProgress += 0.13;
+        this.blinkProgress += dt / 0.18;
         if (this.blinkProgress >= 1) {
           this.blinkProgress = -1;
           this.nextBlinkAt = t + 2.6 + Math.random() * 2.8;
@@ -1305,7 +1335,8 @@ export class BrownCatStage {
       this.headTiltTarget = this.headTiltTarget === 0 ? (Math.random() > 0.5 ? 0.08 : -0.08) : 0;
       this.nextHeadTiltAt = t + 3.0 + Math.random() * 3.5;
     }
-    this.headTiltCurrent += (this.headTiltTarget - this.headTiltCurrent) * 0.045;
+    const tiltAlpha = 1 - Math.exp(-3.0 * dt);
+    this.headTiltCurrent += (this.headTiltTarget - this.headTiltCurrent) * tiltAlpha;
 
     // ---- 3. Gentle Breathing & Posture ----
     const breath = reduced ? 0 : Math.sin(t * 2.1);
@@ -1315,9 +1346,10 @@ export class BrownCatStage {
     let torsoScaleX = 1 + breath * 0.015;
     let torsoScaleY = 1 - breath * 0.008;
 
-    // Head base posture + subtle pointer gaze
-    this.smoothLookX += (this.targetLookX - this.smoothLookX) * 0.09;
-    this.smoothLookY += (this.targetLookY - this.smoothLookY) * 0.09;
+    // Head base posture + subtle pointer gaze (frame-rate independent)
+    const lookAlpha = 1 - Math.exp(-5.5 * dt);
+    this.smoothLookX += (this.targetLookX - this.smoothLookX) * lookAlpha;
+    this.smoothLookY += (this.targetLookY - this.smoothLookY) * lookAlpha;
 
     let headRotX = -this.smoothLookY * 0.65 + (reduced ? 0 : Math.sin(t * 1.1) * 0.022);
     let headRotY = this.smoothLookX + (reduced ? 0 : Math.sin(t * 0.72) * 0.032);
@@ -1535,7 +1567,17 @@ export class BrownCatStage {
   destroy() {
     this.destroyed = true;
     this.stopLoop();
+    this.reducedMotionQuery.removeEventListener("change", this.onReducedMotionChange);
     if (this.resizeObserver) this.resizeObserver.disconnect();
+    if (this.catRoot) {
+      this.catRoot.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => m.dispose?.());
+        }
+      });
+    }
     if (this.renderer) {
       this.renderer.dispose();
       if (this.renderer.domElement?.parentNode) {

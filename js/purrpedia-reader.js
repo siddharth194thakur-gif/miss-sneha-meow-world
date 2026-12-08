@@ -214,6 +214,9 @@
   }
 
   lightboxCloseBtn?.addEventListener("click", () => lightbox.close());
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
 
   function createFactField(label, value, wide = false) {
     const box = el("div", wide ? "fact-field fact-field-wide" : "fact-field");
@@ -571,9 +574,12 @@
     });
   }
 
-  function goToPage(index, direction = "next") {
+  function goToPage(index, direction = "next", options = {}) {
     currentIndex = Math.max(0, Math.min(pages.length - 1, index));
     const page = pages[currentIndex];
+    if (searchResultsEl && !options.keepSearchOpen) {
+      searchResultsEl.hidden = true;
+    }
 
     pageViewport.replaceChildren();
     pageViewport.classList.remove("turn-next", "turn-prev");
@@ -654,9 +660,10 @@
       if (activeFilter === "india" && entry.category !== "india") return false;
       if (activeFilter === "long" && entry.coatCategory !== "long") return false;
       if (activeFilter === "short" && entry.coatCategory !== "short") return false;
+      if (activeFilter === "curly" && entry.coatCategory !== "curly") return false;
       if (activeFilter === "hairless" && entry.coatCategory !== "hairless") return false;
       if (activeFilter === "large" && entry.sizeCategory !== "large") return false;
-      if (activeFilter === "small-wild" && !(entry.category === "wild" && entry.sizeCategory === "small")) return false;
+      if (activeFilter === "small-wild" && !((entry.category === "wild" || entry.category === "india") && entry.sizeCategory === "small")) return false;
       if (q) {
         return entry.name.toLowerCase().includes(q) || entry.sub.toLowerCase().includes(q);
       }
@@ -708,10 +715,12 @@
     }
   }
 
+  let hasOpenedOnce = false;
   openBookBtn.addEventListener("click", () => {
     applyResponsiveReaderDefaults();
     dialog.showModal();
-    goToPage(0, "next");
+    goToPage(hasOpenedOnce ? currentIndex : 0, "next");
+    hasOpenedOnce = true;
   });
 
   closeBookBtn?.addEventListener("click", () => dialog.close());

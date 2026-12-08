@@ -11,13 +11,13 @@ const BIRTHDAY_CONFIG = {
   timeZone: "Asia/Kolkata",
   defaultTheme: "pink-kitty",
 
-  // Official birthday audio track (uses exact YouTube video DoM3DiFnXxM):
+  // Official birthday audio track (uses uploaded birthday-song.mp3):
   tracks: {
     birthday: {
       id: "birthday",
-      title: "MONTAGEM MIAU – Lenar (For Miss Sneha)",
-      file: "",
-      youtubeId: "DoM3DiFnXxM",
+      title: "Special Birthday Song (For Miss Sneha) 🎵",
+      file: "assets/audio/birthday-song.mp3",
+      youtubeId: "",
       heading: "MEOW MEOW HAPPY BIRTHDAY MISS SNEHA! 🐱🎂",
       tease: "This song is specially selected for you, Miss Sneha!"
     }
@@ -102,10 +102,6 @@ Siddharth ❤️🐱`,
     const heartImg = document.querySelector(".heart-cat-img");
     if (heartImg && BIRTHDAY_CONFIG.catImages.heartCat) {
       heartImg.src = BIRTHDAY_CONFIG.catImages.heartCat;
-    }
-    const danceImg = document.querySelector(".dancing-cat-img");
-    if (danceImg && BIRTHDAY_CONFIG.catImages.dancing) {
-      danceImg.src = BIRTHDAY_CONFIG.catImages.dancing;
     }
   }
 
@@ -216,6 +212,10 @@ Siddharth ❤️🐱`,
         localBirthdayAvailable = false;
         return false;
       }
+      if (!BIRTHDAY_CONFIG.tracks.birthday.youtubeId) {
+        localBirthdayAvailable = true;
+        return true;
+      }
       try {
         const res = await fetch(BIRTHDAY_CONFIG.tracks.birthday.file, { method: "HEAD" });
         localBirthdayAvailable = res.ok;
@@ -299,9 +299,7 @@ Siddharth ❤️🐱`,
         vizRaf = null;
       }
       const stage = document.getElementById("music-room-stage");
-      const dancer = document.getElementById("dancing-cat-img");
       if (stage) stage.removeAttribute("data-reactive");
-      if (dancer) dancer.style.transform = "";
       document.querySelectorAll("#music-visualizer span").forEach((bar) => {
         bar.style.removeProperty("--bar-h");
       });
@@ -316,26 +314,15 @@ Siddharth ❤️🐱`,
       entry.analyser.getByteFrequencyData(entry.dataArray);
       const bars = document.querySelectorAll("#music-visualizer span");
       const stage = document.getElementById("music-room-stage");
-      const dancer = document.getElementById("dancing-cat-img");
 
       if (stage) stage.dataset.reactive = "true";
 
-      let bassSum = 0;
       bars.forEach((bar, i) => {
         const idx = Math.min(entry.dataArray.length - 1, i * 2 + 1);
         const val = entry.dataArray[idx] || 0;
-        if (i < 4) bassSum += val;
         const heightPx = 8 + Math.round((val / 255) * 36);
         bar.style.setProperty("--bar-h", `${heightPx}px`);
       });
-
-      if (dancer && !prefersReducedMotion()) {
-        const energy = bassSum / (4 * 255);
-        const bounce = -(energy * 16).toFixed(1);
-        const tilt = ((Math.sin(performance.now() / 170) * 6) * (0.4 + energy)).toFixed(1);
-        const scale = (1 + energy * 0.09).toFixed(3);
-        dancer.style.transform = `translateY(${bounce}px) rotate(${tilt}deg) scale(${scale})`;
-      }
 
       vizRaf = window.requestAnimationFrame(tickVisualizer);
     }
@@ -413,9 +400,9 @@ Siddharth ❤️🐱`,
           : `Ready: "${track.title}". Press Play anytime!`;
       }
       if (globalBtn) {
-        globalBtn.setAttribute("aria-pressed", String(isPlaying));
         const label = globalBtn.querySelector(".music-btn-label");
         if (label) label.textContent = isPlaying ? "Pause Song" : "Meow Song";
+        globalBtn.setAttribute("aria-label", isPlaying ? "Pause birthday song" : "Play birthday song");
       }
 
       window.MeowWorldCat3D?.getCatStage("music")?.setDancing(isPlaying);
@@ -716,13 +703,15 @@ Siddharth ❤️🐱`,
     if (quickBtn && quickBar) {
       quickBtn.addEventListener("click", () => {
         quickBar.hidden = !quickBar.hidden;
+        quickBtn.setAttribute("aria-expanded", String(!quickBar.hidden));
       });
     }
   }
 
-  /* -------------------- Navigation Between Hub & 9 Mini-Worlds -------------------- */
+  /* -------------------- Navigation Between Hub & Mini-Worlds -------------------- */
   let activeWorld = null;
   let stopGameIfLeaving = () => {};
+  let stopUnlimitedHearts = () => {};
 
   function openWorld(worldId, options = {}) {
     const homeView = document.getElementById("home-view");
@@ -732,6 +721,9 @@ Siddharth ❤️🐱`,
 
     if (activeWorld === "game" && worldId !== "game") {
       stopGameIfLeaving();
+    }
+    if (activeWorld === "hearts" && worldId !== "hearts") {
+      stopUnlimitedHearts();
     }
 
     activeWorld = worldId;
@@ -765,6 +757,9 @@ Siddharth ❤️🐱`,
 
     if (activeWorld === "game") {
       stopGameIfLeaving();
+    }
+    if (activeWorld === "hearts") {
+      stopUnlimitedHearts();
     }
 
     activeWorld = null;
@@ -1165,13 +1160,20 @@ Siddharth ❤️🐱`,
 
     const unlimitedBtn = document.getElementById("unlimited-meows-btn");
     let unlimitedTimer = null;
+    stopUnlimitedHearts = () => {
+      if (unlimitedTimer) {
+        window.clearInterval(unlimitedTimer);
+        unlimitedTimer = null;
+      }
+      if (unlimitedBtn) {
+        unlimitedBtn.setAttribute("aria-pressed", "false");
+        unlimitedBtn.textContent = "Unlimited Meows 🐱✨";
+      }
+    };
     unlimitedBtn?.addEventListener("click", () => {
       const active = unlimitedBtn.getAttribute("aria-pressed") === "true";
       if (active) {
-        unlimitedBtn.setAttribute("aria-pressed", "false");
-        unlimitedBtn.textContent = "Unlimited Meows 🐱✨";
-        window.clearInterval(unlimitedTimer);
-        unlimitedTimer = null;
+        stopUnlimitedHearts();
       } else {
         unlimitedBtn.setAttribute("aria-pressed", "true");
         unlimitedBtn.textContent = "Pause Unlimited Meows ⏸";
@@ -1338,6 +1340,19 @@ Siddharth ❤️🐱`,
       init3DBrownCatBridge();
     } else {
       window.addEventListener("meow-cat-3d-ready", init3DBrownCatBridge, { once: true });
+      // Graceful static fallback if ES module fails to load (e.g. file://)
+      window.setTimeout(() => {
+        if (window.MeowWorldCat3D) return;
+        ["hero-cat-stage", "pet-cat-3d-stage", "music-cat-3d-stage"].forEach((id) => {
+          const host = document.getElementById(id);
+          if (!host || host.childElementCount > 0) return;
+          const img = document.createElement("img");
+          img.src = BIRTHDAY_CONFIG.catImages.happy;
+          img.alt = "Adorable birthday cat welcoming Miss Sneha";
+          img.className = "cat-fallback-svg";
+          host.appendChild(img);
+        });
+      }, 2000);
     }
   }
 
@@ -1603,16 +1618,20 @@ Siddharth ❤️🐱`,
       btn.style.insetBlockStart = `${16 + Math.random() * 68}%`;
 
       const removeTimer = window.setTimeout(() => btn.remove(), 1450);
-
-      btn.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        if (!running) return;
+      let caught = false;
+      const catchTarget = (e) => {
+        if (e.type === "pointerdown") e.preventDefault();
+        if (!running || caught) return;
+        caught = true;
         window.clearTimeout(removeTimer);
         score += 1;
         if (scoreEl) scoreEl.textContent = String(score);
         playMeowSfx(620 + (score % 5) * 45);
         btn.remove();
-      });
+      };
+
+      btn.addEventListener("pointerdown", catchTarget);
+      btn.addEventListener("click", catchTarget);
 
       arena.appendChild(btn);
     }
