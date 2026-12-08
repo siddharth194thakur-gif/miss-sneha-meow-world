@@ -706,16 +706,31 @@
   }
 
   .hub-speech {
+    position: relative;
     background: var(--surface-solid);
     color: var(--text-primary);
     border: 2px solid var(--accent-secondary);
     border-radius: var(--radius-pill);
-    padding: 0.38rem 0.9rem;
-    font-size: 0.84rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.85rem;
     font-weight: 800;
     box-shadow: var(--shadow-soft);
     text-align: center;
     max-inline-size: 100%;
+  }
+
+  .hub-speech::after,
+  .pet-speech-bubble::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -7px;
+    inset-inline-start: 50%;
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--surface-solid);
+    border-inline-end: 2px solid var(--accent-secondary);
+    border-block-end: 2px solid var(--accent-secondary);
+    transform: translateX(-50%) rotate(45deg);
   }
 
   .cat-3d-stage {
@@ -744,6 +759,7 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
+    touch-action: pan-y;
     outline: none;
   }
 
@@ -3524,6 +3540,7 @@
 
 @media (pointer: coarse) {
   .pill-btn,
+  .pet-zone-pill,
   .theme-chip,
   .world-tab,
   .cta-btn {

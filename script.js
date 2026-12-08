@@ -1277,7 +1277,11 @@ Siddharth ❤️🐱`,
         const h = document.createElement("span");
         h.className = "mini-heart";
         h.textContent = emojiPool[i % emojiPool.length];
-        h.style.setProperty("--hx", `${(Math.random() - 0.5) * 120}px`);
+        const side = i % 2 === 0 ? -1 : 1;
+        const startX = side * (28 + Math.random() * 14);
+        h.style.insetInlineStart = `${50 + startX}%`;
+        h.style.insetBlockStart = `${22 + Math.random() * 24}%`;
+        h.style.setProperty("--hx", `${side * (18 + Math.random() * 28)}px`);
         miniHearts.appendChild(h);
         h.addEventListener("animationend", () => h.remove(), { once: true });
       }
